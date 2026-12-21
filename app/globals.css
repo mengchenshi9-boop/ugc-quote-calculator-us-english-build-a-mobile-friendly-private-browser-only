@@ -116,3 +116,6 @@ h1, h2, h3 { text-wrap: balance; }
 
 /* Posting fee while the brand posts: the field waits, muted, still readable. */
 .q-field-idle input { opacity: .55; cursor: default; }
+
+/* 404 shell carries this sheet but not the recipe: keep the home link legible */
+#main a.ss-primary:link,#main a.ss-primary:visited{background:var(--accent);color:#fff;text-decoration:none}
