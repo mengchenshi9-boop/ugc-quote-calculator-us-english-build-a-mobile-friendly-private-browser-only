@@ -47,14 +47,14 @@
     {
       "path": "/methodology/",
       "contentKey": "methodology",
-      "title": "How the UGC Quote Calculator Works",
-      "description": "The formula behind each deal's total price and rate per video, what every input means, how the rate range position is shown and why nothing is saved.",
-      "index": false,
+      "title": "UGC Quote Calculator Methodology: How the Formula Works",
+      "description": "The UGC quote calculator methodology: the formula behind each deal's total price and effective rate per video, what every input means, the rate range source and why nothing is saved.",
+      "index": true,
       "canonical": "/methodology/",
       "navLabel": "Methodology",
       "role": "guide",
       "routeArchetype": "article_guide",
-      "indexPolicy": "noindex",
+      "indexPolicy": "index",
       "publicExposure": true,
       "routeCompositionRequired": true,
       "compositionIdOrTemplateFamily": "route:/methodology/",
@@ -872,5 +872,8 @@
       ]
     }
   ],
-  "footerNote": "An independent site, not affiliated with Twirl, JoinBrands, Fiverr or any brand it names. Results are arithmetic on your figures, not advice."
+  "footerNote": "An independent site, not affiliated with Twirl, JoinBrands, Fiverr or any brand it names. Results are arithmetic on your figures, not advice.",
+  "analyticsTags": {
+    "ga4": "G-8PE5EE6DWM"
+  }
 }
