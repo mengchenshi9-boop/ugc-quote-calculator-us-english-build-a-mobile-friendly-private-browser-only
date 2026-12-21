@@ -872,5 +872,8 @@
       ]
     }
   ],
-  "footerNote": "An independent site, not affiliated with Twirl, JoinBrands, Fiverr or any brand it names. Results are arithmetic on your figures, not advice."
+  "footerNote": "An independent site, not affiliated with Twirl, JoinBrands, Fiverr or any brand it names. Results are arithmetic on your figures, not advice.",
+  "analyticsTags": {
+    "ga4": "G-8PE5EE6DWM"
+  }
 }

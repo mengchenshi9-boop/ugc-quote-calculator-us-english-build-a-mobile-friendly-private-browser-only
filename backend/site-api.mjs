@@ -35,7 +35,12 @@ export const siteApiRoutes = {
   contact: async function (request, env, ctx) {
     const url = new URL(request.url);
     if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405, { Allow: "POST" });
-    if (!env.DB) return json({ error: "not_connected" }, 503);
+    if (!env.DB) {
+      // Observable in the Worker's logs: this environment has no D1 binding, so
+      // the message is not stored and the visitor is told so (never a fake success).
+      console.error("contact-db-missing:", url.pathname);
+      return json({ error: "not_connected" }, 503);
+    }
     let body;
     try {
       body = await request.json();

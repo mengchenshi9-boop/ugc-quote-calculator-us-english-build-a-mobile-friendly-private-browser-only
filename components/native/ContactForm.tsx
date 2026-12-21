@@ -22,7 +22,13 @@ export function ContactForm({ ui, path }: Props) {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ path, name: data.name ?? "", email: data.email, message: data.message }),
       });
-      if (!res.ok) throw new Error(res.status === 429 ? "rate" : "fail");
+      const body = await res.json().catch(() => null);
+      if (!res.ok) {
+        const code = body?.error;
+        // The server's own reason decides the line; a 503 not_connected or a 5xx never reads as sent.
+        throw new Error(code === "rate_limited" || res.status === 429 ? "rate" : "fail");
+      }
+      if (!body || body.ok !== true) throw new Error("no_confirm");
       form.reset();
       setStatus("ok");
     } catch (err) {
