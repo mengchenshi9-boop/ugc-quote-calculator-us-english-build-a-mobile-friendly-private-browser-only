@@ -24,6 +24,13 @@ type Computed = { a: Deal; b: Deal; gap: number; winner: "a" | "b" | null };
 
 const money = (n: number) => formatPrice(n, "USD", "en-US");
 
+// A visitor may type "$450", "1,200", "3 videos" or "12 months": read the figure, not the decoration.
+function parseNumber(raw: string): number {
+  const cleaned = raw.replace(/[\u0024\u20AC\u00A3]/g, "").replace(/(\d),(?=\d{3}\b)/g, "$1").trim();
+  const m = /-?\d+(?:\.\d+)?/.exec(cleaned);
+  return m ? Number(m[0]) : NaN;
+}
+
 // The plan's arithmetic lives in dealOf: total = price + (creator posts ? posting fee : 0); rate = total / videos.
 function dealOf(v: Values, side: "a" | "b", strings: UiStrings): { filled: boolean; deal?: Deal; errors: Partial<Record<DealKey, string>> } {
   const num = (k: DealKey) => v[k].trim();
@@ -32,10 +39,12 @@ function dealOf(v: Values, side: "a" | "b", strings: UiStrings): { filled: boole
   const errors: Partial<Record<DealKey, string>> = {};
   // The fee only counts when the creator posts; left blank it is zero, and ignored while the brand posts.
   const creatorPosts = v[`${side}_posting`] === "1";
-  const videos = Number(videosRaw), price = Number(priceRaw), fee = creatorPosts ? Number(feeRaw || "0") : 0, months = Number(monthsRaw);
+  // "none", "n/a" or a dash in the cost field means no cost was added.
+  const cost = (raw: string) => (raw.trim() === "" || /^(?:n\/a|none|no|-|–)$/i.test(raw.trim()) ? 0 : parseNumber(raw));
+  const videos = parseNumber(videosRaw), price = parseNumber(priceRaw), fee = creatorPosts ? cost(feeRaw) : 0, months = parseNumber(monthsRaw);
   if (videosRaw === "" || !Number.isInteger(videos) || videos < 1 || videos > 100) errors[`${side}_videos`] = strings.errVideos;
-  if (priceRaw === "" || !Number.isFinite(price) || price < 0) errors[`${side}_price`] = strings.errMoney;
-  if (creatorPosts && (!Number.isFinite(fee) || fee < 0)) errors[`${side}_posting_fee`] = strings.errMoney;
+  if (priceRaw === "" || Number.isNaN(price) || price < 0) errors[`${side}_price`] = strings.errMoney;
+  if (creatorPosts && (Number.isNaN(fee) || fee < 0)) errors[`${side}_posting_fee`] = strings.errMoney;
   if (monthsRaw === "" || !Number.isInteger(months) || months < 1 || months > 120) errors[`${side}_months`] = strings.errMonths;
   if (Object.keys(errors).length) return { filled: true, errors };
   const total = price + (creatorPosts ? fee : 0);
@@ -123,11 +132,30 @@ export default function QuoteTool({ strings: t, language }: { strings: UiStrings
   const copy = async () => {
     if (!shown) return;
     const text = `${quoteLine(t, t.dealA, shown.a)}\n${quoteLine(t, t.dealB, shown.b)}\n${differenceLine(t, shown)}\n${t.quoteFooter}`;
+    // navigator.clipboard is missing or refused in some browsers: fall back to a selected textarea.
+    const legacyCopy = () => {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(area);
+      if (!ok) throw new Error("copy refused");
+    };
     try {
-      await navigator.clipboard.writeText(text);
+      if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(text);
+      else legacyCopy();
       setCopied("ok");
     } catch {
-      setCopied("fail");
+      try {
+        legacyCopy();
+        setCopied("ok");
+      } catch {
+        setCopied("fail");
+      }
     }
   };
 
