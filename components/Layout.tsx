@@ -317,10 +317,12 @@ export function Cards({ children, className }: { children: ReactNode; className?
 }
 
 /** The page's one closing section: its heading, one line, one action (the site's own button, back to the tool). */
-export function Closing({ id, title, line, action, className }: { id?: string; title: ReactNode; line?: ReactNode; action: ReactNode; className?: string }) {
+export function Closing({ id, title, line, action, className, children }: { id?: string; title: ReactNode; line?: ReactNode; action: ReactNode; className?: string; children?: ReactNode }) {
   return (
     <Section id={id} title={title} lead={line} band className={join("ss-closing", className)}>
+      {children}
       <div className="ss-closing-action">{action}</div>
+      {children}
     </Section>
   );
 }

@@ -2,6 +2,7 @@ import { Section } from "@/components/Layout";
 import { ContactForm } from "./ContactForm";
 import { PageShell } from "./PageShell";
 import { PageSections, ToolClosing, md, sectionToc } from "./page-parts";
+import { MessagePathFigure } from "./figures";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
@@ -23,7 +24,7 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
         <p>{md(first.body ?? "")}</p>
         {first.items?.length ? <ul className="q-list">{first.items.map((it) => <li key={it.title}><strong>{it.title}.</strong> {md(it.body)}</li>)}</ul> : null}
       </Section>
-      <PageSections content={{ ...content, sections: rest }} />
+      <PageSections content={{ ...content, sections: rest }} options={{ aside: { "what-to-expect": <MessagePathFigure /> } }} />
       <ToolClosing title="Still comparing two deals?" label="Back to the calculator" href="/#tool" />
     </PageShell>
   );

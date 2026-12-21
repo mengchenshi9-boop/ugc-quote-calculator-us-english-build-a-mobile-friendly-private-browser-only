@@ -28,15 +28,16 @@ const money = (n: number) => formatPrice(n, "USD", "en-US");
 function dealOf(v: Values, side: "a" | "b", strings: UiStrings): { filled: boolean; deal?: Deal; errors: Partial<Record<DealKey, string>> } {
   const num = (k: DealKey) => v[k].trim();
   const videosRaw = num(`${side}_videos`), priceRaw = num(`${side}_price`), feeRaw = num(`${side}_posting_fee`), monthsRaw = num(`${side}_months`);
-  if (!videosRaw && !priceRaw && !monthsRaw && feeRaw === (v[`${side}_posting`] === "1" ? "" : "0")) return { filled: false, errors: {} };
+  if (!videosRaw && !priceRaw && !monthsRaw) return { filled: false, errors: {} };
   const errors: Partial<Record<DealKey, string>> = {};
-  const videos = Number(videosRaw), price = Number(priceRaw), fee = Number(feeRaw || "0"), months = Number(monthsRaw);
+  // The fee only counts when the creator posts; left blank it is zero, and ignored while the brand posts.
+  const creatorPosts = v[`${side}_posting`] === "1";
+  const videos = Number(videosRaw), price = Number(priceRaw), fee = creatorPosts ? Number(feeRaw || "0") : 0, months = Number(monthsRaw);
   if (videosRaw === "" || !Number.isInteger(videos) || videos < 1 || videos > 100) errors[`${side}_videos`] = strings.errVideos;
   if (priceRaw === "" || !Number.isFinite(price) || price < 0) errors[`${side}_price`] = strings.errMoney;
-  if (!Number.isFinite(fee) || fee < 0) errors[`${side}_posting_fee`] = strings.errMoney;
+  if (creatorPosts && (!Number.isFinite(fee) || fee < 0)) errors[`${side}_posting_fee`] = strings.errMoney;
   if (monthsRaw === "" || !Number.isInteger(months) || months < 1 || months > 120) errors[`${side}_months`] = strings.errMonths;
   if (Object.keys(errors).length) return { filled: true, errors };
-  const creatorPosts = v[`${side}_posting`] === "1";
   const total = price + (creatorPosts ? fee : 0);
   return { filled: true, errors: {}, deal: { total, rate: total / videos, videos, months, creatorPosts, fee, price } };
 }
@@ -87,7 +88,7 @@ export default function QuoteTool({ strings: t, language }: { strings: UiStrings
 
   const numberInput = (k: DealKey, label: string, placeholder: string, idle = false, _onChange?: never) => (
     <Field label={label} htmlFor={id(k)} className={idle ? "q-field q-field-idle" : "q-field"}>
-      <input id={id(k)} name={k} inputMode="decimal" placeholder={placeholder} value={values[k]} onChange={set(k)} aria-disabled={idle || undefined}
+      <input id={id(k)} name={k} inputMode="decimal" placeholder={placeholder} value={values[k]} onChange={set(k)}
         aria-invalid={Boolean(errors[k])} aria-describedby={errors[k] ? `${id(k)}-error` : undefined} />
       {errors[k] ? <p className="q-error" id={`${id(k)}-error`} role="alert">{errors[k]}</p> : null}
     </Field>
@@ -109,10 +110,8 @@ export default function QuoteTool({ strings: t, language }: { strings: UiStrings
         {numberInput(`${side}_videos`, side === "a" ? t.videosA : t.videosB, "e.g. 3")}
         {numberInput(`${side}_price`, side === "a" ? t.priceA : t.priceB, "e.g. 450")}
         {postingSelect(`${side}_posting`, side === "a" ? t.postingA : t.postingB)}
-        {/* The fee only enters the total when the creator posts, so it is asked only then. */}
-        {values[`${side}_posting`] === "1"
-          ? numberInput(`${side}_posting_fee`, side === "a" ? t.postingFeeA : t.postingFeeB, t.postingFeeHint)
-          : null}
+        {/* The fee field is always in the form; it is idle (not added) while the brand posts. */}
+        {numberInput(`${side}_posting_fee`, side === "a" ? t.postingFeeA : t.postingFeeB, t.postingFeeHint, values[`${side}_posting`] !== "1")}
         {numberInput(`${side}_months`, side === "a" ? t.monthsA : t.monthsB, "e.g. 12")}
       </Fields>
     </fieldset>

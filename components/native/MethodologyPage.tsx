@@ -1,5 +1,6 @@
 import { Section } from "@/components/Layout";
 import { PageShell } from "./PageShell";
+import { RangePositionFigure } from "./figures";
 import { PageSections, ToolClosing, md, sectionToc } from "./page-parts";
 import type { NativeRouteProps } from "./registry";
 
@@ -33,7 +34,7 @@ export default function MethodologyPage({ content, config }: NativeRouteProps) {
           ))}
         </p>
       </Section>
-      <PageSections content={content} options={{ aside: { "the-formula": <FormulaFigure /> } }} />
+      <PageSections content={content} options={{ aside: { "the-formula": <FormulaFigure />, "rate-range-position": <RangePositionFigure /> } }} />
       <ToolClosing title="Ready to check your own numbers?" label="Compare two deals" href="/#quote-calculator" />
     </PageShell>
   );

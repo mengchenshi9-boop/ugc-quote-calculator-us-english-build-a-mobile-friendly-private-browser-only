@@ -2,6 +2,7 @@ import { Faq, HeroTool } from "@/components/Layout";
 import QuoteTool from "./QuoteTool";
 import { PageShell } from "./PageShell";
 import { PageSections, ToolClosing, md } from "./page-parts";
+import { ExampleFigure } from "./figures";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
@@ -36,7 +37,9 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           line={closing.body ?? ""}
           label={closing.items?.[0]?.title ?? "Compare two deals now"}
           href="#tool"
-        />
+        >
+          <ExampleFigure />
+        </ToolClosing>
       ) : null}
     </PageShell>
   );

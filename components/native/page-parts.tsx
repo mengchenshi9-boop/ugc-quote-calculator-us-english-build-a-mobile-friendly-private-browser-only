@@ -108,8 +108,10 @@ export function legalClosing() {
 }
 
 /** The page's last section: the tool's own verb, back to the tool. */
-export function ToolClosing({ id, title, line, label, href }: { id?: string; title: string; line?: string; label: string; href: string }) {
+export function ToolClosing({ id, title, line, label, href, children }: { id?: string; title: string; line?: string; label: string; href: string; children?: ReactNode }) {
   return (
-    <Closing id={id} title={title} line={line} action={<a className="ss-primary q-btn" href={href}>{label}</a>} />
+    <Closing id={id} title={title} line={line} action={<a className="ss-primary q-btn" href={href}>{label}</a>}>
+      {children}
+    </Closing>
   );
 }
