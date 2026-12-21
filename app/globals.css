@@ -43,3 +43,76 @@
   --radius-panel: var(--radius);
   --radius-control: var(--radius-control);
 }
+
+/* ---- This site's own look ---- */
+:root {
+  --background: #F2D64B; --surface: #FFFFFF; --surface-alt: #FBF4C9;
+  --text: #1A1A17; --text-muted: #5C4A00; --line: #D9C23A;
+  --accent: #1A1A17; --on-accent: #FFFFFF; --accent-soft: #FBF4C9; --accent-line: #1A1A17;
+  --ok: #1F7A3A; --warn: #8A5A00; --bad: #B3261E;
+}
+body { background: var(--background); color: var(--text); text-wrap: pretty; }
+h1, h2, h3 { text-wrap: balance; }
+
+/* Highlighter swipe: the one signature, on a key figure or word */
+.hl { background: linear-gradient(transparent 58%, #FFE566 58%, #FFE566 94%, transparent 94%); padding: 0 .1em; }
+.hl-dark { background: var(--accent); color: var(--on-accent); padding: 0 .3em; border-radius: 4px; }
+
+/* Forms: fields with a visible edge on the yellow ground */
+.q-form input, .q-form textarea, .q-form select {
+  width: 100%; background: #fff; color: var(--text); border: 2px solid #1A1A17;
+  border-radius: var(--radius-control, 8px); padding: .7rem .9rem; font: inherit; min-height: 48px;
+}
+.q-form textarea { min-height: 140px; resize: vertical; }
+.q-form input:focus-visible, .q-form textarea:focus-visible { outline: 3px solid #1A1A17; outline-offset: 2px; }
+.q-form input:hover, .q-form textarea:hover { border-color: #5C4A00; }
+.q-form [data-shipsite-status]:not(:empty) { background: #fff; border-left: 4px solid var(--ok); padding: .6rem .9rem; margin-top: .8rem; }
+.q-form [data-shipsite-status][data-error="true"] { border-left-color: var(--bad); }
+
+/* Buttons: one flat fill, pressed deepens, not ready fades but keeps its hue */
+.q-btn, .ss-primary, .ss-closing a.ss-primary { background: var(--accent); color: #fff; border: 2px solid var(--accent); border-radius: 999px; box-shadow: none; }
+.q-btn:hover, .ss-primary:hover { background: #000; border-color: #000; color: #fff; cursor: pointer; }
+.q-btn:active, .ss-primary:active { background: #5C4A00; border-color: #5C4A00; color: #fff; transform: translateY(1px); }
+.q-btn:focus-visible, .ss-primary:focus-visible { outline: 3px solid #1A1A17; outline-offset: 3px; }
+.q-btn[aria-disabled="true"], .ss-primary[aria-disabled="true"], .ss-primary:disabled {
+  background: #8C8470; border-color: #8C8470; color: #F5F0D6; cursor: not-allowed; transform: none; }
+
+/* Tables: real tables keep their lines, scroll on narrow screens */
+.ss-scroll table, .q-table table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.ss-scroll th, .q-table th { text-align: left; padding: .6rem .8rem; border-bottom: 2px solid #1A1A17; }
+.ss-scroll td, .q-table td { padding: .6rem .8rem; border-bottom: 1px solid #D9C23A; }
+@media (max-width: 640px) {
+  .ss-scroll table, .q-table table, .ss-scroll thead, .q-table thead { display: block; }
+  .ss-scroll thead, .q-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .ss-scroll tr, .q-table tr { display: block; background: #fff; padding: .4rem .9rem; margin-bottom: .8rem; border-radius: 8px; }
+  .ss-scroll td, .q-table td { display: grid; grid-template-columns: 10rem 1fr; gap: .6rem; border-bottom: 0; padding: .35rem 0; }
+  .ss-scroll td::before, .q-table td::before { content: attr(data-label); font-weight: 600; }
+}
+
+/* Motion: result arrival */
+[data-state="success"] .q-result, .q-result.is-in { animation: q-in .35s ease-out both; }
+@keyframes q-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* A scrolling table keeps its caption readable on a phone. */
+.ss-scroll caption { position: sticky; inset-inline-start: 0; }
+
+/* The caption on the range table keeps its full line on a phone. */
+.ss-scroll table caption { caption-side: top; text-align: left; }
+@media (max-width: 640px) {
+  .ss-scroll table caption { display: table-caption; position: sticky; left: 0; width: 88vw; }
+  .ss-scroll { overflow-x: auto; }
+}
+.q-list li { border-top: 0; }
+
+/* Phone: each field one row, label beside its control, so both deals and Compare stay near the first screen. */
+@media (max-width: 640px) {
+  .q-tool .ss-fields[data-columns] { row-gap: var(--space-2xs, 8px); }
+  .q-tool .ss-fields[data-columns] > .ss-field { grid-template-columns: minmax(0, 1fr) 8rem; column-gap: var(--space-2xs, 8px); align-items: center; row-gap: var(--space-3xs, 4px); }
+  .q-tool .ss-fields[data-columns] > .ss-field > .ss-field-label { grid-column: 1; align-self: center; }
+  .q-tool .ss-fields[data-columns] > .ss-field > .ss-field-control { grid-column: 2; align-self: center; min-inline-size: 0; }
+  .q-tool .ss-fields[data-columns] > .ss-field > :is(.ss-field-value, .q-error) { grid-column: 1 / -1; }
+}
+
+/* Posting fee while the brand posts: the field waits, muted, still readable. */
+.q-field-idle input { opacity: .55; cursor: default; }

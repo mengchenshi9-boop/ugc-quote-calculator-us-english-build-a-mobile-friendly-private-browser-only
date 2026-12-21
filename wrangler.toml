@@ -21,6 +21,7 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-02275b4d-d76-ugc-quote-calcu.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_02275b4d-d76"
 
 [env.preview]
 name = "ugc-quote-calculator-us-english-build-a-m-preview"
@@ -41,6 +42,7 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-02275b4d-d76-ugc-quote-calcu.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_02275b4d-d76"
 
 [env.production]
 name = "ugc-quote-calculator-us-english-build-a-m"
@@ -61,3 +63,4 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-02275b4d-d76-ugc-quote-calcu.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_02275b4d-d76"

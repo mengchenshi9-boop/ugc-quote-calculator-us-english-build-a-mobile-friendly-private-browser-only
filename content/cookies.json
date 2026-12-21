@@ -1,39 +1,25 @@
 {
-  "title": "Cookie Policy",
-  "description": "Which cookies UGC Quote Calculator itself sets (none beyond what the page needs), how third-party ads may set cookies, and how to withdraw consent.",
+  "title": "Cookie Policy — UGC Quote Calculator",
+  "description": "Cookie Policy for UGC Quote Calculator (US English). Build A Mobile-Friendly Private Browser-Only: data practices, commitments, and how to reach the operator.",
   "h1": "Cookie Policy",
-  "heroText": "UGC Quote Calculator (US English). Build A Mobile-Friendly Private Browser-Only sets no advertising or tracking cookies of its own. This page lists every category that can touch your browser.",
-  "ctas": [
-    {
-      "label": "Back to the calculator",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "heroText": "This page states the cookie policy for UGC Quote Calculator (US English). Build A Mobile-Friendly Private Browser-Only. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "cookie-categories",
-      "title": "Cookie categories",
-      "body": "There are three categories.",
-      "items": [
-        {
-          "title": "Strictly necessary",
-          "body": "Only what the page needs to load and work. Consent is not required and none is used to track you."
-        },
-        {
-          "title": "Analytics",
-          "body": "None. Page and interaction counts are anonymous and use no cookies or device storage."
-        },
-        {
-          "title": "Advertising",
-          "body": "Third-party ads on the [calculator](/) may set cookies or similar identifiers, under the ad provider's own policy."
-        }
-      ]
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "consent-and-withdrawal",
-      "title": "Consent and withdrawal",
-      "body": "Where the law requires consent for ad cookies, they wait for it. You can withdraw at any time by clearing this site's cookies in your browser. What else the site keeps is in the [privacy policy](/privacy/)."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-21"
+  }
 }
