@@ -1,0 +1,65 @@
+{
+  "title": "Privacy Policy",
+  "description": "What UGC Quote Calculator does with your numbers: nothing leaves your browser and no account is needed. What the contact form, anonymous counts and ads do keep.",
+  "h1": "Privacy Policy",
+  "heroText": "UGC Quote Calculator (US English). Build A Mobile-Friendly Private Browser-Only is an independent site run by its owner. This policy says what the site does with your information.",
+  "ctas": [
+    {
+      "label": "Back to the calculator",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Contact us",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "calculator-inputs",
+      "title": "Calculator inputs",
+      "body": "Everything you type into the [calculator](/) is worked out inside your own browser.",
+      "items": [
+        {
+          "title": "Not uploaded",
+          "body": "Your deals are not sent to or stored on any server."
+        },
+        {
+          "title": "Not kept",
+          "body": "Nothing is saved after you leave the page. Copy the quote summary if you want to keep it."
+        },
+        {
+          "title": "No account",
+          "body": "There is no sign-up, so the site holds no profile about you."
+        }
+      ]
+    },
+    {
+      "id": "contact-messages",
+      "title": "Contact messages",
+      "body": "A message sent through the [contact form](/contact/), with its details, is kept in the site's own mailbox so the owner can answer. Ask for it to be deleted through the same form."
+    },
+    {
+      "id": "counts-and-ads",
+      "title": "Anonymous counts and ads",
+      "body": "The site counts page views and completed comparisons without identifiers, cookies or device storage, to know whether the tool is used.",
+      "items": [
+        {
+          "title": "Advertising",
+          "body": "Ads and links to platforms below the result come from third parties, which may set their own cookies under their own policies."
+        }
+      ]
+    },
+    {
+      "id": "your-rights",
+      "title": "Your rights and contact",
+      "body": "You may ask what the site holds about you, have a message deleted, or withdraw consent for ad cookies by clearing this site's cookies in your browser; [write to us](/contact/) for anything else. More is in the [cookie policy](/cookies/)."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ]
+}

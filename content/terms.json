@@ -1,0 +1,35 @@
+{
+  "title": "Terms of Use",
+  "description": "The terms for using UGC Quote Calculator: acceptable use, no warranty, liability, termination and that the site is independent of the brands it names.",
+  "h1": "Terms of Use",
+  "heroText": "By using UGC Quote Calculator (US English). Build A Mobile-Friendly Private Browser-Only you agree to these terms.",
+  "ctas": [
+    {
+      "label": "Back to the calculator",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Use the [calculator](/) for comparing and quoting your own deals. Do not attempt to disrupt the site or use it for any unlawful purpose. It is free and takes no payment."
+    },
+    {
+      "id": "warranty-and-liability",
+      "title": "Warranty and liability",
+      "body": "Results are arithmetic on the figures you enter and are not advice. The reference rate range is reported from public sources such as [Fourthwall](https://fourthwall.com/blog/best-ugc-platforms-for-creators) and can date. The site is provided as is, without warranties, and is not liable for losses from decisions made with it, to the extent the law allows."
+    },
+    {
+      "id": "changes-and-termination",
+      "title": "Changes and termination",
+      "body": "The owner may change these terms or the site at any time; the terms in force are those on this page. Stop using the site if you do not agree with them."
+    },
+    {
+      "id": "independence",
+      "title": "Independent site",
+      "body": "This site is independent and not affiliated with, sponsored or endorsed by any platform or brand it names, including Twirl, JoinBrands, Collabstr, Fiverr and Upwork. Questions go through the [contact form](/contact/)."
+    }
+  ]
+}

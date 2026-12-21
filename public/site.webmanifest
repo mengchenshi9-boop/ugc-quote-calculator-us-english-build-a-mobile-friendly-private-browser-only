@@ -1,0 +1,16 @@
+{
+  "name": "UGC Quote Calculator (US English). Build A Mobile-Friendly Private Browser-Only",
+  "short_name": "UGC Quote Calculator (US",
+  "description": "Compare two brand deals side by side. Enter videos, rate, posting and usage rights to see totals and the rate per video. Free, private, nothing uploaded.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f2d64b",
+  "theme_color": "#f2d64b",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
