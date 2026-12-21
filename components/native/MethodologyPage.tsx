@@ -23,8 +23,6 @@ function FormulaFigure() {
 
 /** A reader who wants to check a result by hand: the formula first, then each input, then the range. */
 export default function MethodologyPage({ content, config }: NativeRouteProps) {
-  const main = content.sections.filter((s) => s.id !== "why-nothing-is-saved");
-  const last = content.sections.find((s) => s.id === "why-nothing-is-saved");
 
   return (
     <PageShell config={config} path="/methodology/">
@@ -35,8 +33,7 @@ export default function MethodologyPage({ content, config }: NativeRouteProps) {
           ))}
         </p>
       </Section>
-      <PageSections content={{ ...content, sections: main }} options={{ aside: { "the-formula": <FormulaFigure /> } }} />
-      {last ? <PageSections content={{ ...content, sections: [last] }} /> : null}
+      <PageSections content={content} options={{ aside: { "the-formula": <FormulaFigure /> } }} />
       <ToolClosing title="Ready to check your own numbers?" label="Compare two deals" href="/#quote-calculator" />
     </PageShell>
   );
