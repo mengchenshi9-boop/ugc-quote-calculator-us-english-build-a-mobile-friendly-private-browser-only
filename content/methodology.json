@@ -1,0 +1,96 @@
+{
+  "title": "How the UGC Quote Calculator Works",
+  "description": "The formula behind each deal's total price and rate per video, what every input means, how the rate range position is shown and why nothing is saved.",
+  "h1": "How the UGC Quote Calculator Works",
+  "heroText": "Every figure on the [UGC quote calculator](/) is plain arithmetic on the numbers you type, done in your browser. This page shows the formula and what each input means, so you can check any result by hand.",
+  "ctas": [
+    {
+      "label": "Compare two deals",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Contact us",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-each-input-means",
+      "title": "What each input means",
+      "body": "The inputs follow the way a UGC contract is written.",
+      "items": [
+        {
+          "title": "Deliverables",
+          "body": "The number of finished videos the brand receives. A typical UGC video runs 15 to 60 seconds ([Hootsuite](https://blog.hootsuite.com/ugc-creator/))."
+        },
+        {
+          "title": "Rate per video",
+          "body": "The price of one video in the deal, in US dollars."
+        },
+        {
+          "title": "Posting",
+          "body": "Whether you also post the content on your own account. Posting is not normally required of a UGC creator ([Hootsuite](https://blog.hootsuite.com/ugc-creator/))."
+        },
+        {
+          "title": "Licensing period",
+          "body": "How long the brand may use the videos under the usage rights it buys."
+        }
+      ]
+    },
+    {
+      "id": "the-formula",
+      "title": "The formula",
+      "body": "Both deals go through the same three steps.",
+      "steps": [
+        {
+          "title": "Total price",
+          "body": "Videos multiplied by the rate per video, plus the posting fee."
+        },
+        {
+          "title": "Effective rate per video",
+          "body": "Total price divided by videos. This is the number that lets two deals of different sizes compete."
+        },
+        {
+          "title": "Difference",
+          "body": "Deal two's total minus deal one's total, shown beside the difference in rate per video."
+        }
+      ]
+    },
+    {
+      "id": "rate-range-position",
+      "title": "Rate range position",
+      "body": "Your effective rate per video is placed against the one public range the site has, with its source and the date it was checked.",
+      "items": [
+        {
+          "title": "Single source",
+          "body": "Twirl projects run $90 to $300+ per project as reported by [Fourthwall](https://fourthwall.com/blog/best-ugc-platforms-for-creators), read 21 Dec 2026. No other range is shown until a second source is read."
+        },
+        {
+          "title": "Not a recommendation",
+          "body": "Below the range does not mean you undercharged. Platform fees, your experience and the usage rights all move what a fair rate is."
+        }
+      ]
+    },
+    {
+      "id": "why-nothing-is-saved",
+      "title": "Why nothing is saved",
+      "body": "There is no account and no upload, because the sums run entirely on your device. To keep a quote, copy the summary; what the page does record is listed in the [privacy policy](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How the UGC Quote Calculator Works",
+    "url": "https://site.example/methodology/",
+    "author": {
+      "@type": "Organization",
+      "name": "UGC Quote Calculator (US English). Build A Mobile-Friendly Private Browser-Only"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "UGC Quote Calculator (US English). Build A Mobile-Friendly Private Browser-Only"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "title": "Cookie Policy",
+  "description": "Which cookies UGC Quote Calculator itself sets (none beyond what the page needs), how third-party ads may set cookies, and how to withdraw consent.",
+  "h1": "Cookie Policy",
+  "heroText": "UGC Quote Calculator (US English). Build A Mobile-Friendly Private Browser-Only sets no advertising or tracking cookies of its own. This page lists every category that can touch your browser.",
+  "ctas": [
+    {
+      "label": "Back to the calculator",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "cookie-categories",
+      "title": "Cookie categories",
+      "body": "There are three categories.",
+      "items": [
+        {
+          "title": "Strictly necessary",
+          "body": "Only what the page needs to load and work. Consent is not required and none is used to track you."
+        },
+        {
+          "title": "Analytics",
+          "body": "None. Page and interaction counts are anonymous and use no cookies or device storage."
+        },
+        {
+          "title": "Advertising",
+          "body": "Third-party ads on the [calculator](/) may set cookies or similar identifiers, under the ad provider's own policy."
+        }
+      ]
+    },
+    {
+      "id": "consent-and-withdrawal",
+      "title": "Consent and withdrawal",
+      "body": "Where the law requires consent for ad cookies, they wait for it. You can withdraw at any time by clearing this site's cookies in your browser. What else the site keeps is in the [privacy policy](/privacy/)."
+    }
+  ]
+}

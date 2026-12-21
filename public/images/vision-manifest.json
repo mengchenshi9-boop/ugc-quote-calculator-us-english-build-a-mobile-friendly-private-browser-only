@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-21T10:11:36.819Z",
+  "assets": {
+    "/images/creator-filming-product.jpg": {
+      "path": "/images/creator-filming-product.jpg",
+      "width": 978,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A smartphone on a small tripod in the foreground of a bright kitchen, filming a blurred woman mixing ingredients in bowls on a countertop.",
+      "subjectTags": [
+        "smartphone",
+        "tripod",
+        "kitchen",
+        "creator",
+        "filming",
+        "bowls"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-21T10:11:36.819Z",
+      "sourceEtag": "ef2d5c535ae81f9c8b7fa42ef1f9268c"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-21T10:11:36.819Z"
+  }
+}

@@ -1,0 +1,864 @@
+{
+  "title": "UGC Quote Calculator (US English). Build A Mobile-Friendly Private Browser-Only",
+  "description": "Compare two brand deals side by side. Enter videos, rate, posting and usage rights to see totals and the rate per video. Free, private, nothing uploaded.",
+  "brandName": "UGC Quote Calculator (US English). Build A Mobile-Friendly Private Browser-Only",
+  "domain": "ugc-quote-calculator-us-english-build-a-mobile-friendly-private-browser-only.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "UGC Quote Calculator: Compare Two Brand Deals Free",
+    "description": "A free UGC quote calculator for creators. Enter videos, rate, posting and usage rights for two brand deals and see totals, the rate per video and which pays more.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Calculator",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "6045d9d6fc3ab17684584c02c515d3eb0c049c49f8238fa38f295867f2c0b643",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:38195c1b27965ba8fccdfbec0fe41c36ce84da892d8e64b5b33d552568f4b861",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-21"
+  },
+  {
+    "path": "/methodology/",
+    "contentKey": "methodology",
+    "title": "How the UGC Quote Calculator Works",
+    "description": "The formula behind each deal's total price and rate per video, what every input means, how the rate range position is shown and why nothing is saved.",
+    "index": false,
+    "canonical": "/methodology/",
+    "navLabel": "Methodology",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/methodology/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "7e7c2a87fcd1254c3b97224d5ba39ea6023742d7980492d1ef04ab57b6fdef05",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:4f07402acc361882081be8b458bc60062de0284c6f153569caf95cd3482eae36",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-21"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact UGC Quote Calculator",
+    "description": "Report a wrong figure, an outdated rate source or a problem with the calculator, or ask about your data. We read every message.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "37440fc4bc6dc7d386baf4e961b3e762d885ec762ac6d8cd9737a44b6543789f",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:36da0ea1dd319e9033e4e95b2a49a6f28d77a8b9691ed8258a83b40e43d83dbc",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-21"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy",
+    "description": "What UGC Quote Calculator does with your numbers: nothing leaves your browser and no account is needed. What the contact form, anonymous counts and ads do keep.",
+    "index": true,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "37d1a212286ca91c7e6bfa888b1868579009db02419e5e9350e4e0eda0f0e58c",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:ead176b265c10e56e903d0e2f85d3e885c68a79203cac726999256aa88b31c63",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-21"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Use",
+    "description": "The terms for using UGC Quote Calculator: acceptable use, no warranty, liability, termination and that the site is independent of the brands it names.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms of Use",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "b112346a3bbc373742c1b8ef35ef483bcfa030cce55125c584e9326ba8b148ae",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:b63eef4ec7877f78f7593a0b691c751a07917b56d157a06332b932a74149524c",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-21"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie Policy",
+    "description": "Which cookies UGC Quote Calculator itself sets (none beyond what the page needs), how third-party ads may set cookies, and how to withdraw consent.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Cookie Policy",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "95976541f5e4babe30504c73147a2359850ca06c57699662ca960086e5e637ba",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:7dd7fa83badabf1993234c6f19fb4b9514434fcaa4f3e9473866d41651856a08",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-21"
+  }
+],
+  "nav": [
+  {
+    "label": "Calculator",
+    "href": "/"
+  },
+  {
+    "label": "Methodology",
+    "href": "/methodology/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#f2d64b",
+  "surface": "#ffffff",
+  "text": "#1a1a17",
+  "accent": "#1a1a17",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "one centred white bench on a yellow field, then a reading co",
+  "navigationModel": "thin header: mark and wordmark left, two links grouped right",
+  "heroComposition": "one title line, then the tool",
+  "radiusFamily": "bench 18px, controls 10px",
+  "buttonGeometry": "48px tall, 10px radius, one ink primary",
+  "surfaceTreatment": "one white plane on flat yellow; no outlines or shadows",
+  "backgroundTexture": "none",
+  "dataDisplay": "rate large in tabular figures, range drawn as a line with tw",
+  "sectionSequence": [],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "result rows rise 8px and fade in",
+    "highlight swipe draws once"
+  ],
+  "typeScale": 1.5,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 78,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#f2d64b",
+    "surface": "#ffffff",
+    "text": "#1a1a17",
+    "accent": "#1a1a17",
+    "secondary": "#5c4a00",
+    "gradient": {
+      "angle": 180,
+      "from": "#d8bf45",
+      "to": "#b19e3b"
+    },
+    "font": "'Hanken Grotesk',system-ui,sans-serif",
+    "headingFont": "'Unbounded','Hanken Grotesk',sans-serif"
+  },
+  "variantDefaults": {
+    "cards": "note blocks with an ink rule, no icon tiles",
+    "faq": "17px semibold question, answer under, no dividers"
+  },
+  "aestheticDirection": "highlighter deal sheet",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.1,
+      "section": 1.2
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.4,
+      "distance": 1,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "The bigger total is not the better deal.",
+    "lede": "Enter two brand deals and see which pays more per video, with a quote ready to send."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "tool",
+        "emphasis": "lead",
+        "capability": "contact-message"
+      },
+      {
+        "type": "hero",
+        "variant": "one compact title line only",
+        "emphasis": "lead"
+      },
+      {
+        "type": "prose",
+        "source": "supporting-notes",
+        "emphasis": "lead"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "cards",
+                "variant": "note blocks, ink rule under each title, no icon tiles",
+                "source": "supporting-notes"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "sticky": true,
+            "children": [
+              {
+                "type": "table",
+                "source": "rate-range",
+                "mobilePresentation": "cards"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "cards",
+        "variant": "two example blocks with a highlighted result line",
+        "source": "worked-examples"
+      },
+      {
+        "type": "faq",
+        "variant": "question 17px semibold, answer directly under, no dividers"
+      },
+      {
+        "type": "actions",
+        "variant": "one line and one ink button back to the tool",
+        "source": "closing"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/methodology/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "what-each-input-means"
+                },
+                {
+                  "type": "steps",
+                  "source": "the-formula"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "sticky": true,
+              "children": [
+                {
+                  "type": "media",
+                  "source": "what-each-input-means"
+                },
+                {
+                  "type": "table",
+                  "source": "rate-range-position",
+                  "mobilePresentation": "cards"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "why-nothing-is-saved"
+        },
+        {
+          "type": "actions",
+          "label": "Compare two deals now"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "form",
+                  "variant": "labels above, 2px ink-edged fields, ink submit, one status l",
+                  "capability": "contact-message",
+                  "children": [
+                    {
+                      "type": "input",
+                      "label": "Your email",
+                      "name": "email",
+                      "placeholder": "you@example.com",
+                      "required": true,
+                      "inputType": "email"
+                    },
+                    {
+                      "type": "input",
+                      "label": "Subject",
+                      "name": "subject",
+                      "placeholder": "A wrong figure",
+                      "required": true
+                    },
+                    {
+                      "type": "textarea",
+                      "label": "Your message",
+                      "name": "message",
+                      "placeholder": "Tell us what you saw",
+                      "required": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "what-to-write"
+                },
+                {
+                  "type": "prose",
+                  "source": "what-to-expect"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "not-here"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "group",
+          "span": 8,
+          "children": [
+            {
+              "type": "prose",
+              "source": "calculator-inputs"
+            },
+            {
+              "type": "prose",
+              "source": "contact-messages"
+            },
+            {
+              "type": "prose",
+              "source": "counts-and-ads"
+            },
+            {
+              "type": "prose",
+              "source": "your-rights"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "group",
+          "span": 8,
+          "children": [
+            {
+              "type": "prose",
+              "source": "acceptable-use"
+            },
+            {
+              "type": "prose",
+              "source": "warranty-and-liability"
+            },
+            {
+              "type": "prose",
+              "source": "changes-and-termination"
+            },
+            {
+              "type": "prose",
+              "source": "independence"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "group",
+          "span": 8,
+          "children": [
+            {
+              "type": "prose",
+              "source": "cookie-categories"
+            },
+            {
+              "type": "prose",
+              "source": "consent-and-withdrawal"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "tool",
+          "emphasis": "lead",
+          "capability": "contact-message"
+        },
+        {
+          "type": "hero",
+          "variant": "one compact title line only",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "supporting-notes",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "note blocks, ink rule under each title, no icon tiles",
+                  "source": "supporting-notes"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "sticky": true,
+              "children": [
+                {
+                  "type": "table",
+                  "source": "rate-range",
+                  "mobilePresentation": "cards"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "variant": "two example blocks with a highlighted result line",
+          "source": "worked-examples"
+        },
+        {
+          "type": "faq",
+          "variant": "question 17px semibold, answer directly under, no dividers"
+        },
+        {
+          "type": "actions",
+          "variant": "one line and one ink button back to the tool",
+          "source": "closing"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [
+  {
+    "id": "contact-message",
+    "title": "Contact message",
+    "summary": "Prepares the visitor's message for the site's contact form",
+    "operation": "text-transform",
+    "params": {
+      "pipeline": [
+        "trim",
+        "collapse-whitespace"
+      ],
+      "sourceInput": "message"
+    },
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Stored only to reply, deleted after 30 days.",
+    "inputs": [
+      {
+        "id": "message",
+        "kind": "text",
+        "label": "Your message",
+        "required": true
+      }
+    ],
+    "outputs": [
+      {
+        "kind": "text",
+        "label": "Message ready to send"
+      }
+    ],
+    "states": {
+      "idle": "empty",
+      "working": "sending",
+      "success": "status line confirms sent",
+      "error": "status line asks to check the fields",
+      "empty": "nothing typed"
+    },
+    "validation": [
+      {
+        "id": "message-length",
+        "rule": "at least 10 characters after trim",
+        "message": "Tell us a little more so we can help."
+      }
+    ],
+    "limits": {
+      "notes": "Kept 30 days, stated beside the submit"
+    },
+    "telemetry": [
+      "contact-sent"
+    ]
+  },
+  {
+    "id": "rate-gap",
+    "title": "Rate per video gap",
+    "summary": "The signed difference in rate per video between the two deals, deal B minus deal A",
+    "operation": "formula",
+    "params": {
+      "expression": "b_rate - a_rate",
+      "precision": 2,
+      "unit": "USD"
+    },
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Plain arithmetic in the visitor's browser; nothing is uploaded or stored.",
+    "inputs": [
+      {
+        "id": "a_rate",
+        "kind": "number",
+        "label": "Rate per video, deal A (USD)",
+        "placeholder": "e.g. 150",
+        "required": true
+      },
+      {
+        "id": "b_rate",
+        "kind": "number",
+        "label": "Rate per video, deal B (USD)",
+        "placeholder": "e.g. 250",
+        "required": true
+      }
+    ],
+    "outputs": [
+      {
+        "kind": "value",
+        "label": "Difference per video (B minus A)"
+      }
+    ],
+    "states": {
+      "idle": "both rates empty",
+      "working": "recomputed on each keystroke",
+      "success": "signed dollar difference shown",
+      "error": "a non-numeric or missing rate turns that field red with an inline message, the last valid result stays",
+      "empty": "No result yet"
+    },
+    "validation": [
+      {
+        "id": "rate-range",
+        "rule": "each rate between 0 and 100000",
+        "message": "Enter a rate between $0 and $100,000."
+      }
+    ],
+    "limits": {
+      "notes": "Instant arithmetic; no waiting state is ever shown"
+    },
+    "telemetry": [
+      "rate-view"
+    ]
+  }
+],
+  "toolSpecs": [],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["formula"],"requiresAuth":false,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": null,
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "f09051ba1385468237de8373012f5e1bdf27f5a5374363ad5590729e3a141ac7",
+  "assetPlan": [
+  {
+    "path": "/images/creator-filming-product.jpg",
+    "subject": "A creator filming a product with a phone on a tripod",
+    "purpose": "",
+    "alt": "A person filming a product with a phone on a small tripod",
+    "source": "https://images.pexels.com/photos/7669547/pexels-photo-7669547.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/woman-recording-herself-while-cooking-7669547/",
+    "license": "pexels-license",
+    "attribution": "Polina Tankilevitch via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/methodology/",
+    "sectionId": "what-each-input-means",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Cut to the column width, square corners, a yellow caption band under it",
+    "caption": "The videos, posting and usage rights you agree on all come from a shoot like this."
+  },
+  {
+    "path": "/images/entities/twirl-project-rate.svg",
+    "subject": "Twirl",
+    "purpose": "",
+    "alt": "Twirl",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "twirl-project-rate",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#F2D64B;--surface:#FFFFFF;--text:#1A1A17;--accent:#1A1A17;--on-accent:#FFFFFF;--secondary:#5C4A00;--font:'Hanken Grotesk',system-ui,sans-serif;--font-display:'Unbounded','Hanken Grotesk',sans-serif}html{background:var(--background)}body{font-family:var(--font);color:var(--text);line-height:1.55}h1,h2,h3{font-family:var(--font-display);font-weight:600;text-wrap:balance}.ss-primary{background:var(--accent);color:var(--on-accent);border-radius:10px;min-height:48px;border:0;font-weight:600}.ss-primary:hover{background:#33322C}.ss-primary:active{background:#000;transform:translateY(1px)}.ss-primary:focus-visible{outline:2px solid #fff;outline-offset:3px}.ss-primary[aria-disabled=true]{opacity:.45;cursor:not-allowed}.ss-secondary{background:transparent;border:2px solid var(--accent);color:var(--accent);border-radius:10px;min-height:48px}.ss-secondary:hover{border-width:3px}.ss-field-control{border:2px solid #8A7A20;border-radius:10px;background:#fff;min-height:48px;font:inherit;color:var(--text)}.ss-field-control:hover{border-color:var(--secondary)}.ss-field-control:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.ss-tool{border-radius:18px}.hl{background:linear-gradient(transparent 55%,#FFE24D 55%)}@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "contact-message",
+    "rate-gap"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700&display=swap"],
+  "ogImage": "/images/creator-filming-product.jpg",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Calculator",
+    "links": [
+      {
+        "label": "UGC Quote Calculator",
+        "href": "/"
+      },
+      {
+        "label": "How it works",
+        "href": "/methodology/"
+      }
+    ]
+  },
+  {
+    "title": "Support",
+    "links": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookies",
+        "href": "/cookies/"
+      }
+    ]
+  }
+],
+  "footerNote": "An independent site, not affiliated with Twirl, JoinBrands, Fiverr or any brand it names. Results are arithmetic on your figures, not advice."
+}

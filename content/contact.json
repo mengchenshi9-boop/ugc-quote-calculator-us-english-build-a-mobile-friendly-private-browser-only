@@ -1,0 +1,53 @@
+{
+  "title": "Contact UGC Quote Calculator",
+  "description": "Report a wrong figure, an outdated rate source or a problem with the calculator, or ask about your data. We read every message.",
+  "h1": "Contact UGC Quote Calculator",
+  "heroText": "Use the form on this page to write to UGC Quote Calculator (US English). Build A Mobile-Friendly Private Browser-Only, an independent site run by its owner. Tell us what kind of message it is and include the details named below so it can be acted on.",
+  "ctas": [
+    {
+      "label": "Send my message",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "Back to the calculator",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write and what to include",
+      "body": "Each kind of message goes faster with the right details attached.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Include the numbers you entered for both deals, the result you got and the result you expected. The [method page](/methodology/) shows how the figures are worked out."
+        },
+        {
+          "title": "An outdated or missing rate source",
+          "body": "Name the platform and paste the link to the page that shows its rate."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Say what you were trying to compare and what stopped you."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Calculator inputs are never sent to us, so there is nothing of that kind to delete. For a message you sent, tell us its date and the name you used; see the [privacy policy](/privacy/)."
+        }
+      ]
+    },
+    {
+      "id": "what-to-expect",
+      "title": "What to expect",
+      "body": "Messages reach the site's own mailbox and are read by the owner, who replies from there."
+    },
+    {
+      "id": "not-here",
+      "title": "What this site cannot help with",
+      "body": "We cannot negotiate with a brand for you, set your rates or give legal or tax advice on a contract."
+    }
+  ]
+}
