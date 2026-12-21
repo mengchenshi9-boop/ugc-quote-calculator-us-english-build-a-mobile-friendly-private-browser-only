@@ -63,14 +63,35 @@ export default function QuoteTool({ strings: t, language }: { strings: UiStrings
   const uid = useId();
   const id = (k: string) => `${k}-${uid}`;
   const [values, setValues] = useState<Values>(EMPTY);
+  // comparePressed shows the result of a valid comparison; submitted shows the whole form's
+  // messages after a Compare press on an incomplete form; touched holds each field a visitor
+  // has edited, so a message never fires on a form that is still being filled.
   const [comparePressed, setComparePressed] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [touched, setTouched] = useState<Partial<Record<DealKey, true>>>({});
   const [copied, setCopied] = useState<"" | "ok" | "fail">("");
   const resultRef = useRef<HTMLDivElement>(null);
 
   const a = dealOf(values, "a", t);
   const b = dealOf(values, "b", t);
-  const errors = { ...a.errors, ...b.errors };
-  const hasErrors = Object.keys(errors).length > 0;
+  const allErrors = { ...a.errors, ...b.errors };
+  // A deal left wholly blank is incomplete too: after a Compare press its empty fields get their message.
+  const required: Record<"a" | "b", [DealKey, DealKey, DealKey]> = {
+    a: ["a_videos", "a_price", "a_months"], b: ["b_videos", "b_price", "b_months"],
+  };
+  const messages = [t.errVideos, t.errMoney, t.errMonths];
+  if (submitted) {
+    for (const side of ["a", "b"] as const) {
+      if (!(side === "a" ? a : b).filled) required[side].forEach((k, i) => { allErrors[k] = messages[i]; });
+    }
+  }
+  const hasErrors = Object.keys(allErrors).length > 0;
+  // A message is shown only for a field the visitor edited and left invalid, or for every
+  // invalid field once they pressed Compare on an incomplete form.
+  const errors: Partial<Record<DealKey, string>> = {};
+  for (const k of Object.keys(allErrors) as DealKey[]) {
+    if (submitted || touched[k]) errors[k] = allErrors[k];
+  }
   const computed: Computed | null = a.deal && b.deal
     ? (() => {
         const gap = b.deal.rate - a.deal.rate;
@@ -82,17 +103,23 @@ export default function QuoteTool({ strings: t, language }: { strings: UiStrings
   // One deal alone is not a comparison and not a mistake: the result waits.
   // The answer arrives when the visitor presses Compare, never before.
   const shown = computed && comparePressed ? computed : null;
-  const state = hasErrors ? "error" : shown ? "success" : "idle";
-  const errorCode = hasErrors ? "invalid_input" : undefined;
+  const showError = submitted && hasErrors;
+  const state = showError ? "error" : shown ? "success" : "idle";
+  const errorCode = showError ? "invalid_input" : undefined;
 
   useEffect(() => {
     if (shown && resultRef.current) resultRef.current.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }, [comparePressed, Boolean(shown)]);
 
   const set = (k: DealKey) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-    setValues((v) => ({ ...v, [k]: e.target.value }));
+    const next = { ...values, [k]: e.target.value };
+    setValues(next);
+    setTouched((s) => ({ ...s, [k]: true }));
     setComparePressed(false);
     setCopied("");
+    // An edit that makes both deals valid ends the whole form's message.
+    // Any edit after a failed Compare drops the form's error state; a touched field keeps its own message.
+    setSubmitted(false);
   };
 
   const numberInput = (k: DealKey, label: string, placeholder: string, idle = false, _onChange?: never) => (
@@ -185,7 +212,7 @@ export default function QuoteTool({ strings: t, language }: { strings: UiStrings
         <p className="q-diff">{differenceLine(t, shown)}</p>
         <div className="q-actions">
           <PrimaryAction onClick={copy}>{t.copyQuote}</PrimaryAction>
-          <button type="button" className="ss-secondary" onClick={() => { setValues(EMPTY); setComparePressed(false); setCopied(""); }}>{t.reset}</button>
+          <button type="button" className="ss-secondary" onClick={() => { setValues(EMPTY); setComparePressed(false); setSubmitted(false); setTouched({}); setCopied(""); }}>{t.reset}</button>
         </div>
         {copied === "ok" ? <p className="q-copied" role="status">{t.copied}</p> : null}
         {copied === "fail" ? <p className="q-error" role="status">{t.copyFailed}</p> : null}
@@ -193,7 +220,17 @@ export default function QuoteTool({ strings: t, language }: { strings: UiStrings
     );
   }
 
-  const ready = Boolean(computed) && !hasErrors;
+  // Compare is always usable: with two valid deals it shows the result, otherwise the messages.
+  const compare = () => {
+    if (computed) {
+      setSubmitted(false);
+      setComparePressed(true);
+      if (resultRef.current) resultRef.current.focus?.();
+    } else {
+      setComparePressed(false);
+      setSubmitted(true);
+    }
+  };
   return (
     <div data-capability="quote-compare" data-operation="formula" data-state={state}>
       <ToolFrame id="quote-calculator" label={t.toolLabel} state={state} error={errorCode} className="q-tool">
@@ -202,14 +239,11 @@ export default function QuoteTool({ strings: t, language }: { strings: UiStrings
           {column("b", t.dealB)}
         </div>
         <div className="q-footer">
-          <PrimaryAction aria-disabled={!ready} hint={ready ? undefined : (hasErrors ? t.compareHint : undefined)}
-            onClick={() => { if (!ready) return; setComparePressed(true); if (resultRef.current) resultRef.current.focus?.(); }}>
-            {ready ? t.compare : t.compareHint}
-          </PrimaryAction>
+          <PrimaryAction onClick={compare}>{t.compare}</PrimaryAction>
           <details className="ss-tool-more q-example">
             <summary>{t.exampleTitle}</summary>
             <p className="q-example-text">{t.dealA}: {t.exampleA}. {t.dealB}: {t.exampleB}.</p>
-            <button type="button" className="ss-secondary" onClick={() => { setValues(EXAMPLE); setComparePressed(true); }}>{t.loadExample}</button>
+            <button type="button" className="ss-secondary" onClick={() => { setValues(EXAMPLE); setComparePressed(true); setSubmitted(false); setTouched({}); setCopied(""); }}>{t.loadExample}</button>
           </details>
         </div>
         {result}
