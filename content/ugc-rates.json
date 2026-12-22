@@ -1,0 +1,144 @@
+{
+  "title": "How Much to Charge for UGC: A Creator's Rate Guide",
+  "description": "Learn how to build a UGC quote, what changes the price, and how to answer a brand brief with a clear rate. Check any quote with the UGC quote calculator first.",
+  "h1": "How much to charge for UGC",
+  "heroText": "There is no single going rate for UGC. A fair price is built, not guessed: count your deliverables, pick a per-video rate, add what the brand's usage rights are worth, and write it down as one clear quote. This guide walks through that in order, and when you have a number, the [UGC quote calculator](/) checks it in a minute, right in your browser.",
+  "ctas": [
+    {
+      "label": "Check your quote with the calculator",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "How the calculator works",
+      "href": "/methodology/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-a-ugc-quote-is-built",
+      "title": "How a UGC quote is built",
+      "body": "A quote is a short list of priced decisions, not one lump sum. Five parts make it up, and a quote that skips any of them is the kind you renegotiate later.",
+      "items": [
+        {
+          "title": "Deliverable count",
+          "body": "How many finished videos the brand receives. Everything else is priced on top of this base, so agree the count first."
+        },
+        {
+          "title": "Video length",
+          "body": "Longer videos take more scripting and more editing time. A longer cut is worth more than a short one, and your quote can say so."
+        },
+        {
+          "title": "Usage rights and exclusivity",
+          "body": "What the brand may do with the videos, and whether you are blocked from working with competitors. Broader rights and exclusivity both cost the brand extra."
+        },
+        {
+          "title": "Revisions and turnaround",
+          "body": "How many rounds of changes are included and how fast you deliver. State the number of rounds in the quote, and price a tight deadline or extra rounds as added work."
+        },
+        {
+          "title": "Paid ad usage period",
+          "body": "How long the brand may run the videos as ads. The same video licensed for a longer period earns a higher fee."
+        }
+      ]
+    },
+    {
+      "id": "set-your-first-rate",
+      "title": "Set your first rate, step by step",
+      "body": "When you have no rate card yet, build one quote this way and reuse the shape for every deal after.",
+      "items": [
+        {
+          "title": "1. List your deliverables",
+          "body": "Write down every video, cut-down and extra file the brand asked for. A brief that says 'a few videos' becomes a firm number before any price exists."
+        },
+        {
+          "title": "2. Pick a per-video starting rate",
+          "body": "Choose the price of one standard video at your current experience. You will adjust it after the first few deals; the point is to start from a number you wrote down, not a feeling."
+        },
+        {
+          "title": "3. Add usage rights",
+          "body": "On top of the base, price the ad licensing period, whitelisting and any exclusivity. Each is a separate line with its own amount."
+        },
+        {
+          "title": "4. Write the quote as one line per item",
+          "body": "One line per priced item, each with an amount, and a total at the end. The brand sees exactly what it is paying for, and you can remove or extend any line without rebuilding the quote."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example, then check it",
+      "body": "Say a brief asks for three videos and the brand posts them from its own ad account for a month. You write three lines: three videos at $150 each, a posting fee of $50, and no other extras. Before sending, open the calculator on the home page, enter 3 as the video count, 150 as the rate per video, switch the posting toggle on for the posting fee, and set the licensing period to one month. The total and the effective rate per video appear instantly, and the same inputs always reproduce the same result, so you can check your arithmetic by hand if you want. A common mistake is leaving the posting toggle off when you do post, which quietly removes the posting fee from the total; another is typing a package price into the per-video field, which skews the rate-per-video comparison. If the totals differ from your written quote, one of the inputs does not match the brief — fix the input, not the quote."
+    },
+    {
+      "id": "what-changes-a-quote-most",
+      "title": "What changes a quote most",
+      "body": "These five asks move the total more than anything else in a brief. Recognize them before you send a number.",
+      "items": [
+        {
+          "title": "Whitelisting and ad licensing",
+          "body": "If the brand runs your content from its own ad account for months, it is buying real advertising value. Price the licensing period as its own line."
+        },
+        {
+          "title": "Exclusivity",
+          "body": "A clause that blocks you from competitor brands costs you future work. Charge for it, and keep it as narrow as the brand will accept."
+        },
+        {
+          "title": "Bulk packages",
+          "body": "More videos can justify a lower per-video rate, but only you decide the discount. Never let a package price fall below what the extra work is worth."
+        },
+        {
+          "title": "Raw footage",
+          "body": "Handing over unedited files lets the brand recut and reuse your work without you. It is a separate deliverable with its own price."
+        },
+        {
+          "title": "Cut-downs",
+          "body": "Short versions of a video for other placements are extra edits. Quote them per cut, not as a favor."
+        }
+      ]
+    },
+    {
+      "id": "answer-a-brand-brief",
+      "title": "Answer a brand's brief with a clear quote",
+      "body": "A brief is answered with four things stated plainly, so the brand can say yes without a call.",
+      "items": [
+        {
+          "title": "Scope",
+          "body": "Exactly what you deliver: the video count, the length of each, and any cut-downs or raw footage included."
+        },
+        {
+          "title": "Rights",
+          "body": "What the brand may do with the content and for how long, including whether ads and whitelisting are covered."
+        },
+        {
+          "title": "Revisions",
+          "body": "How many rounds of changes are in the price, and what further rounds cost."
+        },
+        {
+          "title": "Timeline",
+          "body": "When drafts and finals arrive, counted from the brief, assets or product being in hand."
+        }
+      ]
+    },
+    {
+      "id": "no-portfolio-yet",
+      "title": "If you have no portfolio yet",
+      "body": "With nothing to show, win the first deals with scope, not price. Offer a smaller package — fewer videos and a shorter licensing period — so the brand risks little and you deliver well. Keep every line of the quote intact, including rights and revisions, because a small quote written clearly still proves you work professionally. As results come in, raise the per-video rate on your next quote rather than renegotiating old ones; the calculator makes the new number easy to check before you send it."
+    },
+    {
+      "id": "the-only-public-range",
+      "title": "The one public reference range",
+      "body": "This site shows a single sourced range, and says so plainly. Twirl projects run $90 to $300+ per project, as reported by [Fourthwall](https://fourthwall.com/blog/best-ugc-platforms-for-creators), checked 18 Aug 2026. It is the only public source the site has verified, so no other range appears anywhere on it. Treat it as a reference point for where your quote sits, not a suggested price: a project is not a video, and your rights, experience and workload decide what your number should be."
+    },
+    {
+      "id": "platform-fees",
+      "title": "How platform fees change what you keep",
+      "body": "When a deal comes through a platform, the number the brand pays is not always the number you receive. Some platforms take a percentage of the project fee, some charge the brand instead, and some pay out in credits rather than cash. Before comparing a platform deal with a direct one, find the fee in the platform's own terms, subtract it, and compare what actually reaches you. The calculator works on whatever a deal pays you, so enter the net figure for a platform deal and the full figure for a direct one, and the comparison is honest. This site does not recommend or rank any platform."
+    },
+    {
+      "id": "check-before-you-send",
+      "title": "Check your quote before you send it",
+      "body": "Whatever you have written, run it through the [UGC quote calculator](/) on the home page first: enter the video count, the rate per video, flip the posting toggle if you post on your own account, and set the ad licensing period. The total and your effective rate per video appear instantly, placed against the sourced reference range. If the result matches your quote, send it; if not, one line of the quote needs fixing. Everything runs in your browser and nothing is saved — see the [privacy policy](/privacy/) for what that means."
+    }
+  ]
+}
