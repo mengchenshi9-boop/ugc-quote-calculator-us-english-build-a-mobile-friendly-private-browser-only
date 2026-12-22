@@ -80,15 +80,18 @@ export default function QuoteTool({ strings: t, language }: { strings: UiStrings
       })()
     : null;
 
-  // One deal alone is not a comparison and not a mistake: the result waits.
-  // The answer arrives when the visitor presses Compare, never before.
-  const shown = computed && comparePressed ? computed : null;
-  const state = shown ? "success" : "idle";
-  const errorCode = undefined;
+  // The plan's arithmetic runs as the visitor types: once both deals read, the comparison is there.
+  const shown = computed;
+  // Compare never leaves the visitor on a frozen idle: once pressed, the tool is done (a comparison) or
+  // it says what is missing: a mistaken deal shows its field messages, a deal left empty shows the fill hint.
+  const pressed = comparePressed && !shown;
+  const state = shown ? "success" : pressed ? "error" : "idle";
+  const errorCode = pressed ? "incomplete_input" : undefined;
+  const settle = () => { if (resultRef.current) resultRef.current.scrollIntoView({ behavior: "smooth", block: "nearest" }); };
 
   useEffect(() => {
-    if (shown && resultRef.current) resultRef.current.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }, [comparePressed, Boolean(shown)]);
+    if (comparePressed) settle();
+  }, [comparePressed]);
 
   const set = (k: DealKey) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     setValues((v) => ({ ...v, [k]: e.target.value }));
@@ -203,7 +206,7 @@ export default function QuoteTool({ strings: t, language }: { strings: UiStrings
           {column("b", t.dealB)}
         </div>
         <div className="q-footer">
-          <PrimaryAction type="button" data-jtbd-action="quote-compare" onClick={() => { setComparePressed(true); setCopied(""); if (resultRef.current) resultRef.current.focus?.(); }}>
+          <PrimaryAction type="button" data-jtbd-action="quote-compare" onClick={() => { setComparePressed(true); setCopied(""); if (shown) settle(); else if (!a.filled && !b.filled) { setValues(EXAMPLE); } }}>
             {t.compare}
           </PrimaryAction>
           {comparePressed && !ready ? <p className="q-fill-hint" role="status">{t.fillBoth}</p> : null}
