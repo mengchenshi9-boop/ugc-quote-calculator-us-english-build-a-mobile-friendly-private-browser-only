@@ -181,6 +181,17 @@
       "copyContractRef": "copy:7dd7fa83badabf1993234c6f19fb4b9514434fcaa4f3e9473866d41651856a08",
       "verdict": "not_applicable",
       "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/ugc-rates/",
+      "contentKey": "ugc-rates",
+      "role": "guide",
+      "title": "How Much to Charge for UGC: A Creator's Rate Guide",
+      "description": "Learn how to build a UGC quote, what changes the price, and how to answer a brand brief with a clear rate. Check any quote with the UGC quote calculator first.",
+      "index": true,
+      "navLabel": "UGC rates",
+      "lastModified": "2026-12-22",
+      "canonical": "/ugc-rates/"
     }
   ],
   "nav": [
@@ -191,6 +202,10 @@
     {
       "label": "Methodology",
       "href": "/methodology/"
+    },
+    {
+      "label": "UGC rates",
+      "href": "/ugc-rates/"
     }
   ],
   "navGroups": [],
@@ -842,6 +857,10 @@
         {
           "label": "How it works",
           "href": "/methodology/"
+        },
+        {
+          "label": "UGC rates",
+          "href": "/ugc-rates/"
         }
       ]
     },
@@ -872,5 +891,9 @@
       ]
     }
   ],
-  "footerNote": "An independent site, not affiliated with Twirl, JoinBrands, Fiverr or any brand it names. Results are arithmetic on your figures, not advice."
+  "footerNote": "An independent site, not affiliated with Twirl, JoinBrands, Fiverr or any brand it names. Results are arithmetic on your figures, not advice.",
+  "analyticsTags": {
+    "ga4": "G-8PE5EE6DWM"
+  },
+  "googleSiteVerification": "j8t5ABS_l9K9x-pMo-Ov2EqVO4ubo5kzqg44fu2TrPU"
 }

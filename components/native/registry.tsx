@@ -10,6 +10,7 @@ import CookiesPage from "./CookiesPage";
 import MethodologyPage from "./MethodologyPage";
 import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
+import UgcRatesPage from "./UgcRatesPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -28,5 +29,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/methodology/": MethodologyPage,
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,
+  "/ugc-rates/": UgcRatesPage,
 };
 

@@ -69,8 +69,9 @@ export default function QuoteTool({ strings: t, language }: { strings: UiStrings
 
   const a = dealOf(values, "a", t);
   const b = dealOf(values, "b", t);
-  const errors = { ...a.errors, ...b.errors };
-  const hasErrors = Object.keys(errors).length > 0;
+  // Field errors are reported only after the visitor presses Compare: while the form is
+  // still being filled, an empty field is incomplete, not a mistake.
+  const errors = comparePressed ? { ...a.errors, ...b.errors } : {};
   const computed: Computed | null = a.deal && b.deal
     ? (() => {
         const gap = b.deal.rate - a.deal.rate;
@@ -79,15 +80,18 @@ export default function QuoteTool({ strings: t, language }: { strings: UiStrings
       })()
     : null;
 
-  // One deal alone is not a comparison and not a mistake: the result waits.
-  // The answer arrives when the visitor presses Compare, never before.
-  const shown = computed && comparePressed ? computed : null;
-  const state = hasErrors ? "error" : shown ? "success" : "idle";
-  const errorCode = hasErrors ? "invalid_input" : undefined;
+  // The plan's arithmetic runs as the visitor types: once both deals read, the comparison is there.
+  const shown = computed;
+  // Compare never leaves the visitor on a frozen idle: once pressed, the tool is done (a comparison) or
+  // it says what is missing: a mistaken deal shows its field messages, a deal left empty shows the fill hint.
+  const pressed = comparePressed && !shown;
+  const state = shown ? "success" : pressed ? "error" : "idle";
+  const errorCode = pressed ? "incomplete_input" : undefined;
+  const settle = () => { if (resultRef.current) resultRef.current.scrollIntoView({ behavior: "smooth", block: "nearest" }); };
 
   useEffect(() => {
-    if (shown && resultRef.current) resultRef.current.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }, [comparePressed, Boolean(shown)]);
+    if (comparePressed) settle();
+  }, [comparePressed]);
 
   const set = (k: DealKey) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     setValues((v) => ({ ...v, [k]: e.target.value }));
@@ -193,19 +197,19 @@ export default function QuoteTool({ strings: t, language }: { strings: UiStrings
     );
   }
 
-  const ready = Boolean(computed) && !hasErrors;
+  const ready = Boolean(computed);
   return (
-    <div data-capability="quote-compare" data-operation="formula" data-state={state}>
+    <div data-capability="quote-compare" data-operation="formula" data-action="quote-compare" data-state={state}>
       <ToolFrame id="quote-calculator" label={t.toolLabel} state={state} error={errorCode} className="q-tool">
         <div className="q-deals">
           {column("a", t.dealA)}
           {column("b", t.dealB)}
         </div>
         <div className="q-footer">
-          <PrimaryAction aria-disabled={!ready} hint={ready ? undefined : (hasErrors ? t.compareHint : undefined)}
-            onClick={() => { if (!ready) return; setComparePressed(true); if (resultRef.current) resultRef.current.focus?.(); }}>
-            {ready ? t.compare : t.compareHint}
+          <PrimaryAction type="button" data-jtbd-action="quote-compare" onClick={() => { setComparePressed(true); setCopied(""); if (shown) settle(); else if (!a.filled && !b.filled) { setValues(EXAMPLE); } }}>
+            {t.compare}
           </PrimaryAction>
+          {comparePressed && !ready ? <p className="q-fill-hint" role="status">{t.fillBoth}</p> : null}
           <details className="ss-tool-more q-example">
             <summary>{t.exampleTitle}</summary>
             <p className="q-example-text">{t.dealA}: {t.exampleA}. {t.dealB}: {t.exampleB}.</p>

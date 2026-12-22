@@ -10,6 +10,10 @@
       "primary": true
     },
     {
+      "label": "How much to charge for UGC",
+      "href": "/ugc-rates/"
+    },
+    {
       "label": "Contact us",
       "href": "/contact/",
       "primary": false

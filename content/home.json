@@ -13,6 +13,11 @@
       "label": "See how the math works",
       "href": "/methodology/",
       "primary": false
+    },
+    {
+      "label": "How much to charge for UGC",
+      "href": "/ugc-rates/",
+      "primary": false
     }
   ],
   "sections": [
