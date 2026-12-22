@@ -143,6 +143,8 @@ export type SiteConfig = {
   brandName: string;
   domain: string;
   language: string;
+  /** The owner's analytics ids; loaded by components/AnalyticsTags on the production build only. */
+  analyticsTags?: { ga4?: string; gtm?: string; clarity?: string; cloudflare?: string; plausible?: { src?: string; domain?: string } };
   /** Secondary languages under `/{code}/`; absent or [] renders the exact
    * single-language site with no alternate markup at all. */
   locales?: SiteLocale[];
