@@ -111,8 +111,8 @@ export function legalClosing() {
 export function ToolClosing({ id, title, line, label, href, children }: { id?: string; title: string; line?: string; label: string; href: string; children?: ReactNode }) {
   return (
     <>
-      <Closing id={id} title={title} line={line} action={<a className="ss-primary q-btn" href={href}>{label}</a>} />
       {children}
+      <Closing id={id} title={title} line={line} action={<a className="ss-primary q-btn" href={href}>{label}</a>} />
     </>
   );
 }
