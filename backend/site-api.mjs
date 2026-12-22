@@ -23,11 +23,25 @@ export const siteApiRoutes = {
   events: async function (request, env, ctx) {
     const url = new URL(request.url);
     if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405, { Allow: "POST" });
+    let body;
     try {
-      const body = await request.json();
-      if (!body || typeof body.name !== "string" || !/^[a-z0-9_]{1,64}$/i.test(body.name)) return json({ error: "bad_event" }, 400);
+      body = await request.json();
     } catch {
       return json({ error: "bad_json" }, 400);
+    }
+    if (!body || typeof body.name !== "string" || !/^[a-z0-9_]{1,64}$/i.test(body.name)) return json({ error: "bad_event" }, 400);
+    // Stored when the events database is bound as DB (table shipsite_events, the shape
+    // Studio reads); without it the post is still acknowledged, never a visitor error.
+    const path = typeof body?.path === "string" ? body.path.slice(0, 200) : "/";
+    const props = body.props && typeof body.props === "object" ? JSON.stringify(body.props).slice(0, 4000) : "{}";
+    if (env.DB && request.headers.get("x-shipsite-qa-visit") === null) {
+      try {
+        const id = "evt_" + [...crypto.getRandomValues(new Uint8Array(8))].map((b) => b.toString(16).padStart(2, "0")).join("");
+        await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, created_at) VALUES (?, ?, ?, ?, ?)")
+          .bind(id, body.name, path, props, new Date().toISOString()).run();
+      } catch (error) {
+        console.error("event-store-failed:", error?.message ?? error);
+      }
     }
     return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
   },
