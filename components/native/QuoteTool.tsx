@@ -69,8 +69,9 @@ export default function QuoteTool({ strings: t, language }: { strings: UiStrings
 
   const a = dealOf(values, "a", t);
   const b = dealOf(values, "b", t);
-  const errors = { ...a.errors, ...b.errors };
-  const hasErrors = Object.keys(errors).length > 0;
+  // Field errors are reported only after the visitor presses Compare: while the form is
+  // still being filled, an empty field is incomplete, not a mistake.
+  const errors = comparePressed ? { ...a.errors, ...b.errors } : {};
   const computed: Computed | null = a.deal && b.deal
     ? (() => {
         const gap = b.deal.rate - a.deal.rate;
@@ -82,8 +83,8 @@ export default function QuoteTool({ strings: t, language }: { strings: UiStrings
   // One deal alone is not a comparison and not a mistake: the result waits.
   // The answer arrives when the visitor presses Compare, never before.
   const shown = computed && comparePressed ? computed : null;
-  const state = hasErrors ? "error" : shown ? "success" : "idle";
-  const errorCode = hasErrors ? "invalid_input" : undefined;
+  const state = shown ? "success" : "idle";
+  const errorCode = undefined;
 
   useEffect(() => {
     if (shown && resultRef.current) resultRef.current.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -193,7 +194,7 @@ export default function QuoteTool({ strings: t, language }: { strings: UiStrings
     );
   }
 
-  const ready = Boolean(computed) && !hasErrors;
+  const ready = Boolean(computed);
   return (
     <div data-capability="quote-compare" data-operation="formula" data-state={state}>
       <ToolFrame id="quote-calculator" label={t.toolLabel} state={state} error={errorCode} className="q-tool">
@@ -202,10 +203,10 @@ export default function QuoteTool({ strings: t, language }: { strings: UiStrings
           {column("b", t.dealB)}
         </div>
         <div className="q-footer">
-          <PrimaryAction aria-disabled={!ready} hint={ready ? undefined : (hasErrors ? t.compareHint : undefined)}
-            onClick={() => { if (!ready) return; setComparePressed(true); if (resultRef.current) resultRef.current.focus?.(); }}>
-            {ready ? t.compare : t.compareHint}
+          <PrimaryAction type="button" onClick={() => { setComparePressed(true); setCopied(""); if (resultRef.current) resultRef.current.focus?.(); }}>
+            {t.compare}
           </PrimaryAction>
+          {comparePressed && !ready ? <p className="q-fill-hint" role="status">{t.fillBoth}</p> : null}
           <details className="ss-tool-more q-example">
             <summary>{t.exampleTitle}</summary>
             <p className="q-example-text">{t.dealA}: {t.exampleA}. {t.dealB}: {t.exampleB}.</p>
