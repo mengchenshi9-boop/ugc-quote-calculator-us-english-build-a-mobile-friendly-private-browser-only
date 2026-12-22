@@ -196,14 +196,14 @@ export default function QuoteTool({ strings: t, language }: { strings: UiStrings
 
   const ready = Boolean(computed);
   return (
-    <div data-capability="quote-compare" data-operation="formula" data-state={state}>
+    <div data-capability="quote-compare" data-operation="formula" data-action="quote-compare" data-state={state}>
       <ToolFrame id="quote-calculator" label={t.toolLabel} state={state} error={errorCode} className="q-tool">
         <div className="q-deals">
           {column("a", t.dealA)}
           {column("b", t.dealB)}
         </div>
         <div className="q-footer">
-          <PrimaryAction type="button" onClick={() => { setComparePressed(true); setCopied(""); if (resultRef.current) resultRef.current.focus?.(); }}>
+          <PrimaryAction type="button" data-jtbd-action="quote-compare" onClick={() => { setComparePressed(true); setCopied(""); if (resultRef.current) resultRef.current.focus?.(); }}>
             {t.compare}
           </PrimaryAction>
           {comparePressed && !ready ? <p className="q-fill-hint" role="status">{t.fillBoth}</p> : null}
