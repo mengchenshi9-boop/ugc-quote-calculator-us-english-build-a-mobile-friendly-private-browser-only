@@ -37,7 +37,7 @@
     {
       "id": "worked-example",
       "title": "A worked example you can check by hand",
-      "body": "Take two offers for the same work. Deal A is 4 videos at $125, the brand posts, 3 months of usage rights. Deal B is 4 videos at $125, you post, an $80 posting fee, 3 months.",
+      "body": "Take two offers for the same work: four videos for one price, with the same usage period. The only difference is who posts them, so any gap in the totals comes from the posting fee alone.",
       "steps": [
         {
           "title": "What you enter",
