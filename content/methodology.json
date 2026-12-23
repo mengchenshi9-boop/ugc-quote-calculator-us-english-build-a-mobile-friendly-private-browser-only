@@ -1,6 +1,6 @@
 {
-  "title": "How the UGC Quote Calculator Works",
-  "description": "The formula behind each deal's total price and rate per video, what every input means, how the rate range position is shown and why nothing is saved.",
+  "title": "UGC Quote Calculator Methodology: How the Math Works",
+  "description": "The methodology behind the UGC quote calculator: the formula for each deal's total price and rate per video, what every input means and how to check a result by hand.",
   "h1": "How the UGC Quote Calculator Works",
   "heroText": "Every figure on the [UGC quote calculator](/) is plain arithmetic on the numbers you type, done in your browser. This page shows the formula and what each input means, so you can check any result by hand.",
   "ctas": [
