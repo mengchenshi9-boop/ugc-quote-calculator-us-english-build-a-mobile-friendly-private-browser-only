@@ -7,6 +7,14 @@ import type { NativeRouteProps } from "./registry";
 /** Sections that list priced decisions or steps: each one an equal-width card. */
 const GALLERIES = new Set(["answer-a-brand-brief"]);
 
+/** Anchors of sections the live page listed before its copy was tightened; each lands on the section that now covers it. */
+const FORMER_ANCHORS: Record<string, string[]> = {
+  "the-rate-answer": ["how-a-ugc-quote-is-built", "set-your-first-rate"],
+  "platform-fees": ["what-changes-a-quote-most"],
+  "public-range": ["the-only-public-range"],
+  "rights-to-confirm": ["check-before-you-send"],
+};
+
 /** The worked example's list of mistakes renders after its table, under this heading and a "worked-example-mistakes" anchor. */
 const MISTAKES_AFTER = "worked-example";
 const MISTAKES_TITLE = "Likely mistakes, and the fix";
@@ -65,7 +73,13 @@ export default function UgcRatesPage({ content, config }: NativeRouteProps) {
           );
         }
         // Reading sections keep their place in the approved order, one section per block.
-        return <PageSections key={s.id} content={{ ...content, sections: [s] }} />;
+        const former = FORMER_ANCHORS[s.id] ?? [];
+        return (
+          <div key={s.id}>
+            {former.map((id) => <span key={id} id={id} />)}
+            <PageSections content={{ ...content, sections: [s] }} />
+          </div>
+        );
       })}
       <ToolClosing
         id="closing"
