@@ -1,11 +1,15 @@
-import { Cards, Section } from "@/components/Layout";
+import { Cards, Points, Section } from "@/components/Layout";
 import { PageShell } from "./PageShell";
 import { PageSections, ToolClosing, md, sectionToc } from "./page-parts";
 import type { PageContent, PageSection } from "@/lib/content";
 import type { NativeRouteProps } from "./registry";
 
 /** Sections that list priced decisions or steps: each one an equal-width card. */
-const GALLERIES = new Set(["how-a-ugc-quote-is-built", "set-your-first-rate", "what-changes-a-quote-most", "answer-a-brand-brief"]);
+const GALLERIES = new Set(["answer-a-brand-brief"]);
+
+/** The worked example's list of mistakes renders after its table, under this heading and a "worked-example-mistakes" anchor. */
+const MISTAKES_AFTER = "worked-example";
+const MISTAKES_TITLE = "Likely mistakes, and the fix";
 
 function CardGallery({ section }: { section: PageSection }) {
   return (
@@ -27,12 +31,13 @@ function CardGallery({ section }: { section: PageSection }) {
 export default function UgcRatesPage({ content, config }: NativeRouteProps) {
   const sections = content.sections;
   const galleries = sections.filter((s) => GALLERIES.has(s.id) && (s.items?.length || s.steps?.length));
-  const rest: PageContent = { ...content, sections: sections.filter((s) => !galleries.includes(s)) };
   const [primary, ...secondary] = content.ctas;
+  // "On this page" lists every section id on the page, the mistakes block included.
+  const toc = sections.flatMap((s) => (s.id === MISTAKES_AFTER ? [s, { ...s, id: `${s.id}-mistakes`, title: MISTAKES_TITLE }] : [s]));
 
   return (
     <PageShell config={config} path="/ugc-rates/">
-      <Section id="top" level={1} title={content.h1} lead={md(content.heroText)} aside={sectionToc(sections)}>
+      <Section id="top" level={1} title={content.h1} lead={md(content.heroText)} aside={sectionToc(toc)}>
         <p className="q-ctas ss-container">
           {content.ctas.map((cta) => (
             <a
@@ -47,8 +52,20 @@ export default function UgcRatesPage({ content, config }: NativeRouteProps) {
       </Section>
       {sections.map((s) => {
         if (galleries.includes(s)) return <CardGallery key={s.id} section={s} />;
+        if (s.id === MISTAKES_AFTER && s.items?.length) {
+          // The input, the tool's output and the table first; the likely mistakes come after them.
+          const { items, ...first } = s;
+          return (
+            <div key={s.id}>
+              <PageSections content={{ ...content, sections: [first] }} />
+              <Section id={`${s.id}-mistakes`} title={MISTAKES_TITLE}>
+                <Points items={items.map((it) => ({ title: it.title, text: it.body }))} />
+              </Section>
+            </div>
+          );
+        }
         // Reading sections keep their place in the approved order, one section per block.
-        return <PageSections key={s.id} content={{ ...rest, sections: [s] }} />;
+        return <PageSections key={s.id} content={{ ...content, sections: [s] }} />;
       })}
       <ToolClosing
         id="closing"
