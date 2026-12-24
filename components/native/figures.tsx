@@ -31,21 +31,6 @@ export function ExampleFigure() {
   );
 }
 
-/** Methodology: how a rate lands against the one public range. */
-export function RangePositionFigure() {
-  return (
-    <FigureTable
-      caption="Where a rate per video sits against the public range ($90 to $300+ per project)"
-      columns={["Your rate per video", "Shown as"]}
-      rows={[
-        ["Under $90", "Below the range"],
-        ["$90 to $300", "Inside the range"],
-        ["Over $300", "Above the range"],
-      ]}
-    />
-  );
-}
-
 /** Contact: what happens to a message, from sending to deletion. */
 export function MessagePathFigure() {
   return (

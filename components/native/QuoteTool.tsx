@@ -16,9 +16,6 @@ const EXAMPLE: Values = {
   ...EMPTY, a_videos: "3", a_price: "450", a_months: "12", b_videos: "2", b_price: "400", b_posting: "1", b_posting_fee: "100", b_months: "6",
 };
 
-const RANGE_LOW = 90;
-const RANGE_HIGH = 300;
-
 type Deal = { total: number; rate: number; videos: number; months: number; creatorPosts: boolean; fee: number; price: number };
 type Computed = { a: Deal; b: Deal; gap: number; winner: "a" | "b" | null };
 
@@ -130,9 +127,6 @@ export default function QuoteTool({ strings: t, language }: { strings: UiStrings
     </fieldset>
   );
 
-  const rangePos = (rate: number) => (rate < RANGE_LOW ? t.rangeBelow : rate > RANGE_HIGH ? t.rangeAbove : t.rangeWithin);
-  const pct = (rate: number) => Math.max(0, Math.min(100, ((rate - RANGE_LOW) / (RANGE_HIGH - RANGE_LOW)) * 100));
-
   const copy = async () => {
     if (!shown) return;
     const text = `${quoteLine(t, t.dealA, shown.a)}\n${quoteLine(t, t.dealB, shown.b)}\n${differenceLine(t, shown)}\n${t.quoteFooter}`;
@@ -166,26 +160,20 @@ export default function QuoteTool({ strings: t, language }: { strings: UiStrings
   let result: ReactNode = null;
   if (shown) {
     const { a: da, b: db, winner } = shown;
-    const row = (name: string, d: Deal, wins: boolean, low: boolean, label: string) => (
+    const row = (name: string, d: Deal, wins: boolean) => (
       <div className={`q-row${wins ? " q-wins" : ""}`}>
         <div className="q-row-head"><span className="q-name">{name}</span><span className="q-total">{money(d.total)}<small>{t.total}</small></span></div>
         <p className="q-rate"><span className={wins ? "hl" : undefined}>{money(d.rate)}</span> {t.ratePerVideo}</p>
         <p className="q-meta">{formatMessage(t.rights, { months: d.months})} · {d.creatorPosts ? formatMessage(t.postsLineCreator, { fee: money(d.fee) }) : t.postsLineBrand}</p>
-        <div className="q-range" role="img" aria-label={`${label}: ${money(d.rate)} ${rangePos(d.rate)}`}>
-          <span className="q-track" />
-          <span className={`q-marker${low ? " q-marker-a" : ""}`} style={{ left: `${pct(d.rate)}%` }} />
-        </div>
-        <p className="q-range-read">{money(d.rate)} {rangePos(d.rate)}</p>
       </div>
     );
     result = (
       <div className="q-result" ref={resultRef} data-tool-output="" aria-live="polite">
         <h3 className="q-result-title">{t.resultTitle}</h3>
         <div className="q-rows">
-          {row(t.dealA, da, winner === "a", true, t.dealA)}
-          {row(t.dealB, db, winner === "b", false, t.dealB)}
+          {row(t.dealA, da, winner === "a")}
+          {row(t.dealB, db, winner === "b")}
         </div>
-        <p className="q-scale"><span>{money(RANGE_LOW)}</span><span>{money(RANGE_HIGH)}</span></p>
         <p className="q-diff">{differenceLine(t, shown)}</p>
         <div className="q-actions">
           <PrimaryAction onClick={copy}>{t.copyQuote}</PrimaryAction>

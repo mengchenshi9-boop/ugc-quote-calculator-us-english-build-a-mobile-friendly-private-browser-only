@@ -320,13 +320,7 @@
               "type": "group",
               "span": 5,
               "sticky": true,
-              "children": [
-                {
-                  "type": "table",
-                  "source": "rate-range",
-                  "mobilePresentation": "cards"
-                }
-              ]
+              "children": []
             }
           ]
         },
@@ -387,11 +381,6 @@
                   {
                     "type": "media",
                     "source": "what-each-input-means"
-                  },
-                  {
-                    "type": "table",
-                    "source": "rate-range-position",
-                    "mobilePresentation": "cards"
                   }
                 ]
               }
@@ -635,13 +624,7 @@
                 "type": "group",
                 "span": 5,
                 "sticky": true,
-                "children": [
-                  {
-                    "type": "table",
-                    "source": "rate-range",
-                    "mobilePresentation": "cards"
-                  }
-                ]
+                "children": []
               }
             ]
           },

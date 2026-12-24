@@ -31,7 +31,7 @@
         },
         {
           "title": "Rate per video",
-          "body": "The price of one video in the deal, in US dollars."
+          "body": "The all-inclusive base price of the whole deal, in US dollars. A posting fee a brand adds for posting on your account is entered separately and counted once for the whole deal, not per video; if the base price already includes posting, enter 0."
         },
         {
           "title": "Posting",
@@ -50,30 +50,15 @@
       "steps": [
         {
           "title": "Total price",
-          "body": "Videos multiplied by the rate per video, plus the posting fee."
+          "body": "The all-inclusive base price of the deal, plus the posting fee counted once per deal — only when the creator posts and the fee is not already included; enter 0 if it is already included."
         },
         {
           "title": "Effective rate per video",
-          "body": "Total price divided by videos. This is the number that lets two deals of different sizes compete."
+          "body": "Total price divided by videos (not the base package price multiplied by videos). This is the number that lets two deals of different sizes compete."
         },
         {
           "title": "Difference",
           "body": "Deal two's total minus deal one's total, shown beside the difference in rate per video."
-        }
-      ]
-    },
-    {
-      "id": "rate-range-position",
-      "title": "Rate range position",
-      "body": "Your effective rate per video is placed against the one public range the site has, with its source and the date it was checked.",
-      "items": [
-        {
-          "title": "Single source",
-          "body": "Twirl projects run $90 to $300+ per project as reported by [Fourthwall](https://fourthwall.com/blog/best-ugc-platforms-for-creators), read 21 Dec 2026. No other range is shown until a second source is read."
-        },
-        {
-          "title": "Not a recommendation",
-          "body": "Below the range does not mean you undercharged. Platform fees, your experience and the usage rights all move what a fair rate is."
         }
       ]
     },

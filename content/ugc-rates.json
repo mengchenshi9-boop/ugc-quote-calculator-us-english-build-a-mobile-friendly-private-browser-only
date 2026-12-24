@@ -45,7 +45,7 @@
         },
         {
           "title": "What the tool shows",
-          "body": "Deal A: $500 total, $125 per video, inside the range. Deal B: $580 total, $145 per video, inside the range. Deal B pays $20 more per video."
+          "body": "Deal A: $500 total, $125 per video. Deal B: $580 total, $145 per video. Deal B pays $20 more per video."
         },
         {
           "title": "The hand check",
@@ -69,13 +69,13 @@
     {
       "id": "public-range",
       "title": "Public rate ranges, sources and check date",
-      "body": "This site shows one range, because it has verified one. Twirl projects run $90 to $300+ per project, as reported by [Fourthwall](https://fourthwall.com/blog/best-ugc-platforms-for-creators). It is a single source, a project is not a video, and it is a reference point for where your quote sits, not a suggested price. Your rights, experience and workload decide your number. Because the figure is per project, do not paste it beside your per-video rate as though the two were alike: count the videos one project contains first.",
+      "body": "This page keeps one outside figure as background reading only: Twirl projects run $90 to $300+ per project, as reported by [Fourthwall](https://fourthwall.com/blog/best-ugc-platforms-for-creators). It is one platform's per-project range, and its scope depends on each project's brief, so how many videos or deliverables a project contains varies from brief to brief. It is background reading only: not a per-video benchmark, and not a cap — the \"300+\" is not a ceiling. Your rights, experience and workload decide your number. Do not paste it beside your per-video rate as though the two were alike.",
       "table": {
-        "caption": "The only public range this site has verified. Checked 21 Dec 2026",
+        "caption": "One platform's per-project range, kept as background reading only. Checked 21 Dec 2026",
         "lastCheckedAt": "2026-12-21",
         "columns": ["Platform", "Reported range", "What it is good for"],
         "rows": [
-          ["Twirl", "$90 to $300+ per project", "A reference point, not a suggested price"]
+          ["Twirl", "$90 to $300+ per project", "Background only: scope depends on each brief; not a per-video benchmark, not a cap"]
         ]
       }
     },
