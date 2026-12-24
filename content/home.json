@@ -32,7 +32,7 @@
         },
         {
           "title": "Posting fee",
-          "body": "If a deal has you post the content on your own account, that posting fee is counted as part of what the brand pays for the work."
+          "body": "If a deal has you post the content on your own account, that posting fee is added once for the whole deal on top of the all-inclusive base price; if the price already includes posting, enter 0."
         },
         {
           "title": "Usage rights and licensing period",
@@ -58,38 +58,6 @@
           "body": "Deal A: 2 videos for $200, brand posts them. Deal B: 2 videos for $260, you post both. B pays $30 more per video, which is your posting fee."
         }
       ]
-    },
-    {
-      "id": "rate-range",
-      "title": "Where your rate stands",
-      "body": "Only one public rate range is available right now, and it comes from a single source, so read it as a reference and not as a suggested price. As a ugc pricing calculator it shows whether your rate per video sits below, inside or above it.",
-      "table": {
-        "caption": "Public UGC project rate range, checked 21 Dec 2026",
-        "columns": [
-          "Platform",
-          "Typical rate per project",
-          "Source",
-          "Read on"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Twirl",
-              "$90 to $300+ per project",
-              "[Fourthwall](https://fourthwall.com/blog/best-ugc-platforms-for-creators)",
-              "21 Dec 2026"
-            ],
-            "status": "working",
-            "recordKey": "twirl-project-rate",
-            "evidenceRefs": [
-              "ev_016"
-            ],
-            "observedAt": "2026-12-21",
-            "sourceUrl": "https://fourthwall.com/blog/best-ugc-platforms-for-creators"
-          }
-        ],
-        "lastCheckedAt": "2026-12-21"
-      }
     },
     {
       "id": "closing",
@@ -118,7 +86,7 @@
     },
     {
       "question": "What currency are the figures in?",
-      "answer": "US dollars. Every total and effective rate is shown in USD, and the public range is in USD too, so convert a deal quoted in another currency before you enter it. How the sums are worked out is on the [method page](/methodology/)."
+      "answer": "US dollars. Every total and effective rate is shown in USD, so convert a deal quoted in another currency before you enter it. How the sums are worked out is on the [method page](/methodology/)."
     }
   ],
   "schema": {
@@ -173,7 +141,7 @@
             "name": "What currency are the figures in?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "US dollars. Every total and effective rate is shown in USD, and the public range is in USD too, so convert a deal quoted in another currency before you enter it."
+              "text": "US dollars. Every total and effective rate is shown in USD, so convert a deal quoted in another currency before you enter it."
             }
           }
         ]

@@ -1,6 +1,5 @@
 import { Section } from "@/components/Layout";
 import { PageShell } from "./PageShell";
-import { RangePositionFigure } from "./figures";
 import { PageSections, ToolClosing, md, sectionToc } from "./page-parts";
 import type { NativeRouteProps } from "./registry";
 
@@ -11,9 +10,9 @@ function FormulaFigure() {
   return (
     <figure className="q-figure">
       <svg viewBox="0 0 400 180" role="img" aria-labelledby="q-formula-title q-formula-cap">
-        <title id="q-formula-title">Total price equals videos times rate plus the posting fee; effective rate per video equals total price divided by videos.</title>
+        <title id="q-formula-title">Total price equals the all-inclusive base price plus the posting fee counted once; effective rate per video equals total price divided by videos.</title>
         <rect x="2" y="12" width="396" height="68" rx="12" {...box} />
-        <text x="14" y="58" {...text}>Total price = (videos × rate) + posting fee</text>
+        <text x="14" y="58" {...text}>Total price = base price + posting fee (once per deal)</text>
         <rect x="2" y="96" width="396" height="68" rx="12" {...box} />
         <text x="14" y="142" {...text}>Rate per video = total price ÷ videos</text>
       </svg>
@@ -34,7 +33,7 @@ export default function MethodologyPage({ content, config }: NativeRouteProps) {
           ))}
         </p>
       </Section>
-      <PageSections content={content} options={{ aside: { "the-formula": <FormulaFigure />, "rate-range-position": <RangePositionFigure /> } }} />
+      <PageSections content={content} options={{ aside: { "the-formula": <FormulaFigure /> } }} />
       <ToolClosing title="Ready to check your own numbers?" label="Compare two deals" href="/#quote-calculator" />
     </PageShell>
   );
