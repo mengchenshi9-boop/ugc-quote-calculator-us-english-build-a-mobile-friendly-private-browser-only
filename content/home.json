@@ -1,6 +1,6 @@
 {
   "title": "UGC Quote Calculator: Compare Two Brand Deals Free",
-  "description": "A free UGC quote calculator for creators. Enter videos, rate, posting and usage rights for two brand deals and see totals, the rate per video and which pays more.",
+  "description": "Free UGC quote calculator: enter videos, rate, posting and usage rights for two deals and see totals, the rate per video and which pays more.",
   "h1": "UGC Quote Calculator",
   "heroText": "This UGC quote calculator compares two brand deals side by side: enter what each one asks for and what it pays, and you get each total price, each effective rate per video and the difference, ready to paste into a message to the brand. Free, no sign-up, and your numbers never leave your browser.",
   "ctas": [
@@ -58,6 +58,11 @@
           "body": "Deal A: 2 videos for $200, brand posts them. Deal B: 2 videos for $260, you post both. B pays $30 more per video, which is your posting fee."
         }
       ]
+    },
+    {
+      "id": "rate-range",
+      "title": "Where your rate stands",
+      "body": "One public rate range, from a single source, is listed below as background only — not as a suggested price and not as a verdict on your quote. Fair scope varies with the brief: platform fees, your experience and the usage rights all move what a fair rate is, so read the figures as context for your own negotiation."
     },
     {
       "id": "closing",
@@ -147,5 +152,6 @@
         ]
       }
     ]
-  }
+  },
+  "lastCheckedAt": "2026-12-21"
 }

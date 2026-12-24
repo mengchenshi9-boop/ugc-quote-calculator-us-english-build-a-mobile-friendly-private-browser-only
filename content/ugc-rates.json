@@ -1,6 +1,6 @@
 {
   "title": "How Much to Charge for UGC: A Creator's Rate Guide",
-  "description": "UGC pricing in three steps: your rate per video times the number of videos, plus a posting fee if you post, plus usage rights. See a worked example, UGC rates from the one source checked, then check your quote with the calculator.",
+  "description": "UGC pricing in three steps: rate per video times videos, plus a posting fee if you post, plus usage rights. Check any quote with the calculator.",
   "h1": "How much to charge for UGC",
   "heroText": "Rate per video × number of videos, plus a posting fee if you post, plus usage rights priced separately. The [calculator](/) does the arithmetic.",
   "ctas": [
@@ -54,16 +54,50 @@
       ],
       "table": {
         "caption": "Both deals as the calculator reports them",
-        "columns": ["Deal", "Videos", "Price", "Posting", "Total", "Per video"],
+        "columns": [
+          "Deal",
+          "Videos",
+          "Price",
+          "Posting",
+          "Total",
+          "Per video"
+        ],
         "rows": [
-          { "cells": ["Deal A", "4", "$500", "The brand posts", "$500", "$125"] },
-          { "cells": ["Deal B", "4", "$500", "You post, $80 fee", "$580", "$145"] }
+          {
+            "cells": [
+              "Deal A",
+              "4",
+              "$500",
+              "The brand posts",
+              "$500",
+              "$125"
+            ]
+          },
+          {
+            "cells": [
+              "Deal B",
+              "4",
+              "$500",
+              "You post, $80 fee",
+              "$580",
+              "$145"
+            ]
+          }
         ]
       },
       "items": [
-        { "title": "A per-video rate typed into the price field", "body": "The price field holds the price for all the videos. Typing 125 for a 4-video deal gives a $125 total and $31 per video. Enter 500; the tool divides by the video count itself." },
-        { "title": "The posting toggle left off when you post", "body": "Leave it on \"The brand posts\" and your posting fee is dropped from the total. Choose \"I post on my account\", then enter the fee. Deal B falls from $580 to $500 if you forget." },
-        { "title": "Comparing totals instead of rate per video", "body": "The bigger total can pay less per video. Read each deal's \"per video\" line, which is total ÷ videos, and compare those." }
+        {
+          "title": "A per-video rate typed into the price field",
+          "body": "The price field holds the price for all the videos. Typing 125 for a 4-video deal gives a $125 total and $31 per video. Enter 500; the tool divides by the video count itself."
+        },
+        {
+          "title": "The posting toggle left off when you post",
+          "body": "Leave it on \"The brand posts\" and your posting fee is dropped from the total. Choose \"I post on my account\", then enter the fee. Deal B falls from $580 to $500 if you forget."
+        },
+        {
+          "title": "Comparing totals instead of rate per video",
+          "body": "The bigger total can pay less per video. Read each deal's \"per video\" line, which is total ÷ videos, and compare those."
+        }
       ]
     },
     {
@@ -73,9 +107,17 @@
       "table": {
         "caption": "One platform's per-project range, kept as background reading only. Checked 21 Dec 2026",
         "lastCheckedAt": "2026-12-21",
-        "columns": ["Platform", "Reported range", "What it is good for"],
+        "columns": [
+          "Platform",
+          "Reported range",
+          "What it is good for"
+        ],
         "rows": [
-          ["Twirl", "$90 to $300+ per project", "Background only: scope depends on each brief; not a per-video benchmark, not a cap"]
+          [
+            "Twirl",
+            "$90 to $300+ per project",
+            "Background only: scope depends on each brief; not a per-video benchmark, not a cap"
+          ]
         ]
       }
     },

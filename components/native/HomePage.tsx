@@ -28,6 +28,11 @@ export default function HomePage({ content, config }: NativeRouteProps) {
       </div>
 
       <PageSections content={{ ...content, sections }} />
+      {content.lastCheckedAt ? (
+        <div className="ss-lines">
+          <p className="ss-container ss-muted">Last updated <time dateTime={content.lastCheckedAt}>{content.lastCheckedAt}</time></p>
+        </div>
+      ) : null}
       {faq.length ? <Faq items={faq.map((f) => ({ ...f, answer: md(f.answer) }))} /> : null}
 
       {closing ? (

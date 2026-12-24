@@ -9,7 +9,7 @@ export function PageShell({ config, path, children }: { config: SiteConfig; path
   return (
     <>
       <SiteHeader config={config} path={path} />
-      <article id="main"><article>{children}</article></article>
+      <main id="main"><article>{children}</article></main>
       <SiteFooter config={config} />
     </>
   );

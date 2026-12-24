@@ -1,0 +1,32 @@
+{
+  "title": "About UGC Quote Calculator",
+  "description": "Who runs UGC Quote Calculator (US English), how the rate comparison works and what the site does and does not keep.",
+  "h1": "About UGC Quote Calculator",
+  "heroText": "UGC Quote Calculator (US English) is a free, browser-only tool for United States UGC creators to compare two brand deals on an equal footing: total price, effective rate per video and who posts.",
+  "ctas": [
+    {
+      "label": "Compare two deals",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "How the figures are worked out",
+      "href": "/methodology/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-does",
+      "title": "What it does",
+      "body": "You enter two deals, the tool works out each deal's total and its effective rate per video, and shows which pays more per video. The [method page](/methodology/) spells out the exact arithmetic.",
+      "items": []
+    },
+    {
+      "id": "private-by-design",
+      "title": "Private by design",
+      "body": "Every figure you enter stays in your browser. Nothing is uploaded, no account is needed and clearing the page removes your inputs.",
+      "items": []
+    }
+  ]
+}
