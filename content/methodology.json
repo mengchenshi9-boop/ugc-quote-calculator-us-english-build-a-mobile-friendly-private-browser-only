@@ -1,6 +1,6 @@
 {
   "title": "UGC Quote Calculator Methodology: How the Math Works",
-  "description": "The methodology behind the UGC quote calculator: the formula for each deal's total price and rate per video, what every input means and how to check a result by hand.",
+  "description": "How the UGC quote calculator works: the formula for total price and rate per video, what every input means, and how to check a result by hand.",
   "h1": "How the UGC Quote Calculator Works",
   "heroText": "Every figure on the [UGC quote calculator](/) is plain arithmetic on the numbers you type, done in your browser. This page shows the formula and what each input means, so you can check any result by hand.",
   "ctas": [
@@ -59,6 +59,21 @@
         {
           "title": "Difference",
           "body": "Deal two's total minus deal one's total, shown beside the difference in rate per video."
+        }
+      ]
+    },
+    {
+      "id": "rate-range-position",
+      "title": "Rate range position",
+      "body": "The one public range this site has read is listed below with its source and the date it was checked. It is background only: platform fees, your experience and the usage rights all move what a fair rate is, so the range is context, not a verdict.",
+      "items": [
+        {
+          "title": "Single source",
+          "body": "Twirl projects run $90 to $300+ per project as reported by [Fourthwall](https://fourthwall.com/blog/best-ugc-platforms-for-creators), read 21 Dec 2026. No other range is shown until a second source is read."
+        },
+        {
+          "title": "Not a recommendation",
+          "body": "The range is context only. What a fair rate is depends on the brief, so compare your two deals with the tool and judge the result against your own costs."
         }
       ]
     },

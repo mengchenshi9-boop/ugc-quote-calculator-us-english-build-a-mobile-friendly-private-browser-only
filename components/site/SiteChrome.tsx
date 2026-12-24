@@ -22,7 +22,7 @@ export function SiteLink({ link, path }: { link: NavLink; path?: string }) {
 export function SiteHeader({ config, path: currentPath, className }: { config: SiteConfig; path?: string; currentPath?: string; className?: string }) {
   const fromHook = usePathname();
   const path = currentPath ?? (fromHook && fromHook !== "/" ? fromHook.replace(/\/+$/, "") || "/" : "/");
-  const short = (config.brandName ?? "UGC Quote Calculator").split(" (")[0].trim();
+  const short = (config.brandName ?? "UGC Quote Calculator").split(". ")[0].trim();
   const ui = uiStringsFor(config.language ?? "en");
   const links = (config.nav ?? []).map((link) => <SiteLink key={link.href + link.label} link={link} path={path} />);
   return (

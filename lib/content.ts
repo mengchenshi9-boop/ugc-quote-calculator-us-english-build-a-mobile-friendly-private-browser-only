@@ -78,6 +78,7 @@ export type PageContent = {
   hero?: PageImage;
   gallery?: PageImage[];
   videos?: PageVideo[];
+  lastCheckedAt?: string;
 };
 
 const YOUTUBE_ID = /^[\w-]{11}$/;
