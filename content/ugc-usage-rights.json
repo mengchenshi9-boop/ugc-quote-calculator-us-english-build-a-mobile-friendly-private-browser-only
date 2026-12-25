@@ -26,14 +26,14 @@
         },
         {
           "title": "Paid-ads usage",
-          "body": "The brand runs the video as an ad — whitelisting it from your handle or using the raw file in paid campaigns. This is charged separately from organic usage and priced higher, because ad spend can put the video in front of far more people than the base fee assumed."
+          "body": "The brand runs the video as an ad — whitelisting it from your handle or using the raw file in paid campaigns. This is charged separately from organic usage and priced higher, because ad spend can put the video in front of far more people than the base fee assumed. The FTC's endorsement guides treat paid use as advertising that must be disclosed, which is one reason it is quoted as its own line ([16 CFR Part 255](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255))."
         }
       ]
     },
     {
       "id": "common-structure",
       "title": "A common way creators structure the add-on",
-      "body": "One pattern you will see often: usage rights priced as a percentage of the base rate, charged for each license period, with paid-ads usage taking a higher percentage than organic, and exclusivity taking a higher one still. Treat this as a starting shape, not an industry standard — the right percentage depends on your own content, audience and negotiating position, and no single external example sets a benchmark for everyone. What matters is that the structure exists at all: it gives you a clean way to answer \"can we also run this as an ad?\" with a number instead of a shrug."
+      "body": "One pattern you will see often: usage rights priced as a percentage of the base rate, charged for each license period, with paid-ads usage taking a higher percentage than organic, and exclusivity taking a higher one still. Treat this as a starting shape, not an industry standard — the right percentage depends on your own content, audience and negotiating position, and no single external example sets a benchmark for everyone. What matters is that the structure exists at all: it gives you a clean way to answer \"can we also run this as an ad?\" with a number instead of a shrug. For how posting and paid work differ for creators, see [Hootsuite's guide to UGC creators](https://blog.hootsuite.com/ugc-creator/)."
     },
     {
       "id": "license-duration",

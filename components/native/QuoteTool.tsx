@@ -8,8 +8,8 @@ type DealKey = "a_videos" | "a_price" | "a_posting" | "a_posting_fee" | "a_month
 type Values = Record<DealKey, string>;
 
 const EMPTY: Values = {
-  a_videos: "", a_price: "", a_posting: "0", a_posting_fee: "0", a_months: "",
-  b_videos: "", b_price: "", b_posting: "0", b_posting_fee: "0", b_months: "",
+  a_videos: "", a_price: "", a_posting: "0", a_posting_fee: "0", a_months: "12",
+  b_videos: "", b_price: "", b_posting: "0", b_posting_fee: "0", b_months: "12",
 };
 
 const EXAMPLE: Values = {
@@ -32,7 +32,7 @@ function parseNumber(raw: string): number {
 function dealOf(v: Values, side: "a" | "b", strings: UiStrings): { filled: boolean; deal?: Deal; errors: Partial<Record<DealKey, string>> } {
   const num = (k: DealKey) => v[k].trim();
   const videosRaw = num(`${side}_videos`), priceRaw = num(`${side}_price`), feeRaw = num(`${side}_posting_fee`), monthsRaw = num(`${side}_months`);
-  if (!videosRaw && !priceRaw && !monthsRaw) return { filled: false, errors: {} };
+  if (!videosRaw && !priceRaw) return { filled: false, errors: {} };
   const errors: Partial<Record<DealKey, string>> = {};
   // The fee only counts when the creator posts; left blank it is zero, and ignored while the brand posts.
   const creatorPosts = v[`${side}_posting`] === "1";
@@ -120,10 +120,15 @@ export default function QuoteTool({ strings: t, language }: { strings: UiStrings
         {numberInput(`${side}_videos`, side === "a" ? t.videosA : t.videosB, "e.g. 3")}
         {numberInput(`${side}_price`, side === "a" ? t.priceA : t.priceB, "e.g. 450")}
         {postingSelect(`${side}_posting`, side === "a" ? t.postingA : t.postingB)}
-        {/* The fee field is always in the form; it is idle (not added) while the brand posts. */}
-        {numberInput(`${side}_posting_fee`, side === "a" ? t.postingFeeA : t.postingFeeB, t.postingFeeHint, values[`${side}_posting`] !== "1")}
-        {numberInput(`${side}_months`, side === "a" ? t.monthsA : t.monthsB, "e.g. 12")}
       </Fields>
+      <details className="ss-tool-more q-more">
+        <summary>{t.moreOptions}</summary>
+        <Fields columns={2}>
+          {/* The fee field is always in the form; it is idle (not added) while the brand posts. */}
+          {numberInput(`${side}_posting_fee`, side === "a" ? t.postingFeeA : t.postingFeeB, t.postingFeeHint, values[`${side}_posting`] !== "1")}
+          {numberInput(`${side}_months`, side === "a" ? t.monthsA : t.monthsB, "e.g. 12")}
+        </Fields>
+      </details>
     </fieldset>
   );
 

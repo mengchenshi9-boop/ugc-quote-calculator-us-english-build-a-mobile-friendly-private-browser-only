@@ -119,3 +119,13 @@ h1, h2, h3 { text-wrap: balance; }
 
 /* 404 shell carries this sheet but not the recipe: keep the home link legible */
 #main a.ss-primary:link,#main a.ss-primary:visited{background:var(--accent);color:#fff;text-decoration:none}
+
+/* Reading measure: keep prose lines to a length the eye can hold. */
+.ss-section :where(p, li):not(.q-ctas) { max-inline-size: 80ch; }
+
+/* The planned page media and the folded advanced options. */
+.q-hero-media { max-inline-size: 80ch; margin: var(--space-md, 24px) auto 0; }
+.q-hero-media img { width: 100%; height: auto; border-radius: var(--radius-panel, 12px); }
+.q-hero-media figcaption { margin-block-start: var(--space-2xs, 8px); font-size: var(--text-xs, 0.875rem); color: var(--muted, #667); }
+.q-more { margin-block-start: var(--space-sm, 16px); }
+
