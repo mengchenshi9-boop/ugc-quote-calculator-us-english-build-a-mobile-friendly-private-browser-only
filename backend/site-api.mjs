@@ -20,6 +20,7 @@ function visitorKey(request) {
   return visit ? `visit:${visit}` : `ip:${request.headers.get("cf-connecting-ip") ?? "unknown"}`;
 }
 
+let eventsSchemaReady = false;
 export const siteApiRoutes = {
   events: async function (request, env, ctx) {
     const url = new URL(request.url);
@@ -40,6 +41,16 @@ export const siteApiRoutes = {
     if (!env.DB) return json({ error: "not_connected" }, 503);
     if (request.headers.get("x-shipsite-qa-visit") !== null) return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
     try {
+      // The table is the events schema of migrations/0002_events.sql. On a D1
+      // bound without the migration applied (a fresh disposable binding), the
+      // schema is created here; CREATE TABLE IF NOT EXISTS is idempotent.
+      if (!eventsSchemaReady) {
+        await env.DB.prepare(`CREATE TABLE IF NOT EXISTS shipsite_events (
+          id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT NOT NULL, props TEXT NOT NULL, created_at TEXT NOT NULL
+        )`).run();
+        await env.DB.prepare("CREATE INDEX IF NOT EXISTS shipsite_events_created ON shipsite_events (created_at)").run();
+        eventsSchemaReady = true;
+      }
       const id = "evt_" + [...crypto.getRandomValues(new Uint8Array(8))].map((b) => b.toString(16).padStart(2, "0")).join("");
       await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, created_at) VALUES (?, ?, ?, ?, ?)")
         .bind(id, body.name, path, props, new Date().toISOString()).run();
