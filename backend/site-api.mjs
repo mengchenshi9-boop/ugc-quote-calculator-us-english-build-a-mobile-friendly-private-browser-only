@@ -1,7 +1,8 @@
 // The site's own API routes, served by worker.mjs before the static assets.
 // POST /api/_site/contact stores a message from the contact page in D1 (table
 // shipsite_contact_messages, the shape the owner's Studio inbox reads).
-// POST /api/_site/events answers the measurement kit's event post (aggregate, nothing stored).
+// POST /api/_site/events stores the measurement kit's event posts in D1 (table
+// shipsite_events, the shape the owner's Studio inbox reads).
 
 const json = (body, status = 200, extra = {}) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...extra } });
@@ -31,17 +32,20 @@ export const siteApiRoutes = {
     }
     if (!body || typeof body.name !== "string" || !/^[a-z0-9_]{1,64}$/i.test(body.name)) return json({ error: "bad_event" }, 400);
     // Stored when the events database is bound as DB (table shipsite_events, the shape
-    // Studio reads); without it the post is still acknowledged, never a visitor error.
+    // Studio reads). With no database there is no authorized event target for this
+    // site, and a missing one is never masked as delivered: the post fails loudly
+    // (503) so delivery gaps stay measurable (repair 2026-12-25).
     const path = typeof body?.path === "string" ? body.path.slice(0, 200) : "/";
     const props = body.props && typeof body.props === "object" ? JSON.stringify(body.props).slice(0, 4000) : "{}";
-    if (env.DB && request.headers.get("x-shipsite-qa-visit") === null) {
-      try {
-        const id = "evt_" + [...crypto.getRandomValues(new Uint8Array(8))].map((b) => b.toString(16).padStart(2, "0")).join("");
-        await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, created_at) VALUES (?, ?, ?, ?, ?)")
-          .bind(id, body.name, path, props, new Date().toISOString()).run();
-      } catch (error) {
-        console.error("event-store-failed:", error?.message ?? error);
-      }
+    if (!env.DB) return json({ error: "not_connected" }, 503);
+    if (request.headers.get("x-shipsite-qa-visit") !== null) return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+    try {
+      const id = "evt_" + [...crypto.getRandomValues(new Uint8Array(8))].map((b) => b.toString(16).padStart(2, "0")).join("");
+      await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, created_at) VALUES (?, ?, ?, ?, ?)")
+        .bind(id, body.name, path, props, new Date().toISOString()).run();
+    } catch (error) {
+      console.error("event-store-failed:", error?.message ?? error);
+      return json({ error: "store_failed" }, 503);
     }
     return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
   },
