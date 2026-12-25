@@ -29,7 +29,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
 
       <PageSections
         content={{ ...content, sections }}
-        options={{ append: { "supporting-notes": <HowInputsFigure /> } }}
+        options={{ afterBody: { "supporting-notes": <HowInputsFigure /> } }}
       />
 
       {content.lastCheckedAt ? (

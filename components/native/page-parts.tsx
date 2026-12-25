@@ -7,6 +7,8 @@ type SectionOptions = {
   aside?: Record<string, ReactNode>;
   /** A figure or note appended inside a named section, after its parts. */
   append?: Record<string, ReactNode>;
+  /** A figure inserted inside a named section, right after its body, mid-run. */
+  afterBody?: Record<string, ReactNode>;
   band?: string[];
   reading?: boolean;
 };
@@ -76,6 +78,7 @@ export function PageSections({ content, options = {} }: { content: PageContent; 
         const opts = options.aside?.[section.id];
         const parts: ReactNode[] = [];
         if (section.body) parts.push(<p key="body">{md(section.body)}</p>);
+        if (options.afterBody?.[section.id]) parts.push(<div key="after-body">{options.afterBody[section.id]}</div>);
         if (section.steps?.length) parts.push(<Points key="steps" ordered items={section.steps.map((it) => ({ title: it.title, text: it.body }))} />);
         if (section.items?.length) parts.push(<Points key="items" items={section.items.map((it) => ({ title: it.title, text: it.body }))} />);
         if (section.table) parts.push(<Table key="table" table={section.table} />);

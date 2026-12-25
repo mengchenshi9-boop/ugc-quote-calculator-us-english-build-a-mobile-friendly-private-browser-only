@@ -62,6 +62,7 @@ export default function QuoteTool({ strings: t, language }: { strings: UiStrings
   const [values, setValues] = useState<Values>(EMPTY);
   const [comparePressed, setComparePressed] = useState(false);
   const [copied, setCopied] = useState<"" | "ok" | "fail">("");
+  const [moreOpen, setMoreOpen] = useState(false);
   const resultRef = useRef<HTMLDivElement>(null);
 
   const a = dealOf(values, "a", t);
@@ -121,14 +122,6 @@ export default function QuoteTool({ strings: t, language }: { strings: UiStrings
         {numberInput(`${side}_price`, side === "a" ? t.priceA : t.priceB, "e.g. 450")}
         {postingSelect(`${side}_posting`, side === "a" ? t.postingA : t.postingB)}
       </Fields>
-      <details className="ss-tool-more q-more">
-        <summary>{t.moreOptions}</summary>
-        <Fields columns={2}>
-          {/* The fee field is always in the form; it is idle (not added) while the brand posts. */}
-          {numberInput(`${side}_posting_fee`, side === "a" ? t.postingFeeA : t.postingFeeB, t.postingFeeHint, values[`${side}_posting`] !== "1")}
-          {numberInput(`${side}_months`, side === "a" ? t.monthsA : t.monthsB, "e.g. 12")}
-        </Fields>
-      </details>
     </fieldset>
   );
 
@@ -203,14 +196,39 @@ export default function QuoteTool({ strings: t, language }: { strings: UiStrings
             {t.compare}
           </PrimaryAction>
           {comparePressed && !ready ? <p className="q-fill-hint" role="status">{t.fillBoth}</p> : null}
-          <details className="ss-tool-more q-example">
-            <summary>{t.exampleTitle}</summary>
-            <p className="q-example-text">{t.dealA}: {t.exampleA}. {t.dealB}: {t.exampleB}.</p>
-            <button type="button" className="ss-secondary" onClick={() => { setValues(EXAMPLE); setComparePressed(true); }}>{t.loadExample}</button>
-          </details>
         </div>
         {result}
       </ToolFrame>
+      {/* The advanced fold and the worked example sit below the tool's first screen: the frame itself asks for six decisions. */}
+      <div className="q-tool-extras">
+        {(() => {
+          // Posting fee and license months sit behind one "More options".
+          const moreNeeded = comparePressed && (["a_posting_fee", "a_months", "b_posting_fee", "b_months"] as const).some((k) => errors[k]);
+          return (
+            <details
+              className="ss-tool-more q-more"
+              open={moreOpen || moreNeeded}
+              onToggle={(e) => setMoreOpen((e.target as HTMLDetailsElement).open)}
+            >
+              <summary>{t.moreOptions}</summary>
+              {moreOpen || moreNeeded ? (
+                <Fields columns={2}>
+                  {/* The fee field is idle (not added) while the brand posts. */}
+                  {numberInput("a_posting_fee", t.postingFeeA, t.postingFeeHint, values.a_posting !== "1")}
+                  {numberInput("a_months", t.monthsA, "e.g. 12")}
+                  {numberInput("b_posting_fee", t.postingFeeB, t.postingFeeHint, values.b_posting !== "1")}
+                  {numberInput("b_months", t.monthsB, "e.g. 12")}
+                </Fields>
+              ) : null}
+            </details>
+          );
+        })()}
+        <details className="ss-tool-more q-example">
+          <summary>{t.exampleTitle}</summary>
+          <p className="q-example-text">{t.dealA}: {t.exampleA}. {t.dealB}: {t.exampleB}.</p>
+          <button type="button" className="ss-secondary" onClick={() => { setValues(EXAMPLE); setComparePressed(true); }}>{t.loadExample}</button>
+        </details>
+      </div>
     </div>
   );
 }
