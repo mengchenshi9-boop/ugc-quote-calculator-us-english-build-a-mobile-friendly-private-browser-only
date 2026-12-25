@@ -11,6 +11,7 @@ import MethodologyPage from "./MethodologyPage";
 import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
 import UgcRatesPage from "./UgcRatesPage";
+import UgcUsageRightsPage from "./UgcUsageRightsPage";
 import AboutPage from "./AboutPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -31,6 +32,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,
   "/ugc-rates/": UgcRatesPage,
+  "/ugc-usage-rights/": UgcUsageRightsPage,
   "/about/": AboutPage,
 };
 

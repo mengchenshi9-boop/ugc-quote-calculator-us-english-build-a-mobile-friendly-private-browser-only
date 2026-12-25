@@ -1,0 +1,110 @@
+{
+  "title": "UGC Usage Rights Pricing: Organic vs Paid Ads",
+  "description": "How to price UGC usage rights: charging licensing on top of your base rate, organic vs paid-ads usage, license months, and how they change the effective per-video rate.",
+  "h1": "How to Price UGC Usage Rights and Licensing",
+  "heroText": "Your base rate pays for making the video. What the brand pays to keep using it — the usage rights — is a separate line on the quote. This page walks through how creators structure that line, how license length changes the total, and the one number to compare deals by, with a worked example you can repeat in the [UGC quote calculator](/).",
+  "ctas": [
+    {
+      "label": "Compare your deals",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "How much to charge for UGC",
+      "href": "/ugc-rates/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "usage-rights-are-separate",
+      "title": "Usage rights sit on top of the base fee",
+      "body": "A base content fee covers the work of producing the video: scripting, filming, editing, and delivering the files. Once the brand wants to keep using that video — on its own channels or in its advertising — that is a license, and it is quoted as its own line item.",
+      "items": [
+        {
+          "title": "Organic usage",
+          "body": "The brand posts the video on channels it owns: its social accounts, its website, its email. This is the lower-priced tier of licensing, because the reach is the brand's existing audience."
+        },
+        {
+          "title": "Paid-ads usage",
+          "body": "The brand runs the video as an ad — whitelisting it from your handle or using the raw file in paid campaigns. This is charged separately from organic usage and priced higher, because ad spend can put the video in front of far more people than the base fee assumed."
+        }
+      ]
+    },
+    {
+      "id": "common-structure",
+      "title": "A common way creators structure the add-on",
+      "body": "One pattern you will see often: usage rights priced as a percentage of the base rate, charged for each license period, with paid-ads usage taking a higher percentage than organic, and exclusivity taking a higher one still. Treat this as a starting shape, not an industry standard — the right percentage depends on your own content, audience and negotiating position, and no single external example sets a benchmark for everyone. What matters is that the structure exists at all: it gives you a clean way to answer \"can we also run this as an ad?\" with a number instead of a shrug."
+    },
+    {
+      "id": "license-duration",
+      "title": "How license months change the quote",
+      "body": "Licenses usually run in set periods — commonly three, six, or twelve months. A longer period means the brand may use the video longer, so the licensing line grows with it. Two quotes can carry the same base rate for the same videos and still be very different deals once licensing is included. This is why a headline total alone can mislead you: a bigger number sometimes just means a longer license, not more money for the same work. Always read the license period next to the total before comparing."
+    },
+    {
+      "id": "effective-rate",
+      "title": "The number that matters: effective per-video rate",
+      "body": "To compare deals on equal footing, ignore headline totals and compute one figure:\n\ntotal price ÷ number of videos = effective per-video rate\n\nThe total includes everything — base fee, organic licensing, paid-ads licensing, exclusivity, posting fees if any. Two deals with different video counts, different license lengths and different licensing structures become directly comparable once each is reduced to its effective per-video rate. Comparing base price times count, or ranking headline totals, hides exactly the differences that licensing creates. The [calculator](/) shows this figure for both deals side by side; the [methodology page](/methodology/) shows the arithmetic behind it."
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example, start to finish",
+      "body": "The figures below are an illustrative sample chosen to make the steps easy to follow — they are not industry rates and not a recommendation. Follow the steps with your own numbers.",
+      "items": [
+        {
+          "title": "Step 1: Start with the base fee",
+          "body": "Say a brand wants 2 videos at a base content fee of $400 each: $800 of production work. At this point the effective rate is $400 per video."
+        },
+        {
+          "title": "Step 2: Add organic usage for the license period",
+          "body": "The brand wants organic usage for 6 months. Using the percentage pattern from above — say 20% of the base fee per license period, a sample figure — that adds $80 per video, or $160 across the deal. Total so far: $960; effective rate: $480 per video."
+        },
+        {
+          "title": "Step 3: Add paid-ads usage at a higher percentage",
+          "body": "The brand also wants to run the videos as ads, priced higher than organic — say 30% of the base fee per period in this sample, so $120 per video, $240 across the deal, for the same 6 months. Total: $1,200; effective rate: $600 per video."
+        },
+        {
+          "title": "Step 4: See what a longer license does",
+          "body": "The same deal with a 12-month license instead of 6 doubles the licensing line in this structure: organic and paid-ads together add $400 per video instead of $200, taking the total to $1,600 and the effective rate to $800 per video. Same videos, same base rate — half again the money, and invisible if you only compared totals of $1,200 versus $1,600 against the base of $800."
+        },
+        {
+          "title": "Step 5: Check it",
+          "body": "Divide each total by the video count to confirm: $1,200 ÷ 2 = $600 and $1,600 ÷ 2 = $800. If a quote hands you a single bundled number, back out the base fee and license lines until the division checks out — that is how you spot what a brand actually bundled in."
+        }
+      ]
+    },
+    {
+      "id": "clarify-before-quoting",
+      "title": "Questions to settle before you quote",
+      "body": "Most licensing confusion comes from terms left vague at the brief stage. Before you send a number, get these three answers in writing:",
+      "items": [
+        {
+          "title": "Which uses are organic and which are paid ads?",
+          "body": "\"Can we use the video?\" is not a license scope. Ask specifically: posting on brand-owned channels (organic), and running it as an ad or whitelisting your handle (paid). They are separate lines at separate prices, so a quote that merges them prices one of them wrong."
+        },
+        {
+          "title": "How many months does the license run?",
+          "body": "Three, six, or twelve — and what happens when it ends? A renewal should be a new negotiation, not a quiet continuation."
+        },
+        {
+          "title": "Is exclusivity requested?",
+          "body": "Exclusivity — being barred from working with competing brands for the license period — costs you other work, so it carries its own premium on top of usage licensing. Confirm whether the brand is asking for it before the percentage conversation starts."
+        }
+      ]
+    },
+    {
+      "id": "model-your-deals",
+      "title": "Model your own deals",
+      "body": "Once you have the brand's answers, open the [UGC quote calculator](/), enter the licensing period and license fee for each deal, and read the totals and effective per-video rates side by side. The calculator already computes both figures for two deals at once, so you can see exactly which deal wins once licensing is counted. For the base rate itself — the number the licensing sits on — see [how much to charge for UGC](/ugc-rates/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I charge for usage rights if the brand only wants the raw files?",
+      "answer": "Yes — delivering files and licensing their use are different things. If the brand only receives the files and never publishes them anywhere, the base fee covers it; the moment it posts or runs them, that use is licensed and charged. Clarify which applies before quoting."
+    },
+    {
+      "question": "What happens when the license expires?",
+      "answer": "Whatever your agreement says, so say it: at the end of the license period the brand stops using the video, and continued use means renewing at a newly negotiated price. Ask about renewal terms before you sign, not after."
+    }
+  ]
+}
