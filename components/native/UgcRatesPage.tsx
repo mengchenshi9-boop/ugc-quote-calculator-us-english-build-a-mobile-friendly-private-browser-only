@@ -87,7 +87,7 @@ export default function UgcRatesPage({ content, config }: NativeRouteProps) {
         label={primary?.label ?? "Back to the calculator"}
         href={primary?.href === "/" || !primary ? "/#tool" : primary.href}
       >
-        <p className="ss-container">Pricing the licensing add-on too? See <a href="/ugc-usage-rights/">how to price UGC usage rights and licensing</a>.</p>
+        <p className="ss-container">Before you hit send, re-read the brand's brief once more — most disputes start with a term the brief implied and the quote left out.</p>
       </ToolClosing>
     </PageShell>
   );
