@@ -203,6 +203,17 @@
       "navLabel": "About",
       "lastModified": "2026-12-22",
       "canonical": "/about/"
+    },
+    {
+      "path": "/ugc-usage-rights/",
+      "contentKey": "ugc-usage-rights",
+      "role": "guide",
+      "title": "UGC Usage Rights Pricing: Organic vs Paid Ads",
+      "description": "How to price UGC usage rights: charging licensing on top of your base rate, organic vs paid-ads usage, license months, and how they change the effective per-video rate.",
+      "index": true,
+      "navLabel": "Usage rights pricing",
+      "lastModified": "2026-12-25",
+      "canonical": "/ugc-usage-rights/"
     }
   ],
   "nav": [
@@ -217,6 +228,10 @@
     {
       "label": "UGC rates",
       "href": "/ugc-rates/"
+    },
+    {
+      "label": "Usage rights pricing",
+      "href": "/ugc-usage-rights/"
     }
   ],
   "navGroups": [],
