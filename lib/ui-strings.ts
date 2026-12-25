@@ -61,6 +61,7 @@ const primary = {
   invalidEmail: "Enter an email address we can reply to.",
   invalidMessage: "Write at least 10 characters.",
   onThisPage: "On this page",
+  moreOptions: "More options",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

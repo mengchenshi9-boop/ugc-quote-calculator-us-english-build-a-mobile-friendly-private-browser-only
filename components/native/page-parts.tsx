@@ -5,6 +5,8 @@ import type { PageContent, PageSection, PageTable } from "@/lib/content";
 type SectionOptions = {
   /** A section's own composition, by id: examples as cards, a formula as a figure. */
   aside?: Record<string, ReactNode>;
+  /** A figure or note appended inside a named section, after its parts. */
+  append?: Record<string, ReactNode>;
   band?: string[];
   reading?: boolean;
 };
@@ -82,6 +84,7 @@ export function PageSections({ content, options = {} }: { content: PageContent; 
           <Section key={section.id} id={section.id} title={section.title} band={options.band?.includes(section.id)} aside={opts}>
             {section.id === "worked-examples" ? <Cards>{section.items?.map((it) => <article key={it.title}><h3>{it.title}</h3><p>{md(it.body)}</p></article>)}</Cards> : parts}
             {extra}
+            {options.append?.[section.id]}
           </Section>
         );
       })}

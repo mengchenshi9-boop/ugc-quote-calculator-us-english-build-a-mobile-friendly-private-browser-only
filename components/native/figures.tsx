@@ -45,3 +45,19 @@ export function MessagePathFigure() {
     />
   );
 }
+
+/** Home: how each input of the comparison changes the result. */
+export function HowInputsFigure() {
+  return (
+    <FigureTable
+      caption="How each input changes the comparison"
+      columns={["Input", "What it changes"]}
+      rows={[
+        ["Videos", "Divides the deal's total into the rate per video."],
+        ["Price", "The all-inclusive base price the brand pays."],
+        ["Posting", "If you post, your fee is added once per deal; if the brand posts, 0."],
+        ["Usage rights (months)", "The license period: longer should mean a higher rate per video."],
+      ]}
+    />
+  );
+}

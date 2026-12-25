@@ -25,6 +25,11 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
         {first.items?.length ? <ul className="q-list">{first.items.map((it) => <li key={it.title}><strong>{it.title}.</strong> {md(it.body)}</li>)}</ul> : null}
       </Section>
       <PageSections content={{ ...content, sections: rest }} options={{ aside: { "what-to-expect": <MessagePathFigure /> } }} />
+      {content.lastCheckedAt ? (
+        <section className="ss-section ss-lines">
+          <p className="ss-container ss-muted">Last updated <time dateTime={content.lastCheckedAt}>{content.lastCheckedAt}</time></p>
+        </section>
+      ) : null}
       <ToolClosing title="Still comparing two deals?" label="Back to the calculator" href="/#tool" />
     </PageShell>
   );

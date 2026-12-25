@@ -1,4 +1,5 @@
 import { Cards, Faq, Section } from "@/components/Layout";
+import { imageDerivatives } from "@/lib/images";
 import { PageShell } from "./PageShell";
 import { PageSections, ToolClosing, md, sectionToc } from "./page-parts";
 import type { PageContent, PageSection } from "@/lib/content";
@@ -28,6 +29,7 @@ export default function UgcUsageRightsPage({ content, config }: NativeRouteProps
   const sections = content.sections;
   const galleries = sections.filter((s) => GALLERIES.has(s.id) && (s.items?.length || s.steps?.length));
   const primary = content.ctas.find((c) => c.primary) ?? content.ctas[0];
+  const media = imageDerivatives("/images/creator-filming-product.jpg");
 
   return (
     <PageShell config={config} path="/ugc-usage-rights/">
@@ -43,6 +45,15 @@ export default function UgcUsageRightsPage({ content, config }: NativeRouteProps
             </a>
           ))}
         </p>
+        {media ? (
+          <figure className="q-hero-media">
+            <picture>
+              {media.sources.map((s) => <source key={s.type} type={s.type} srcSet={s.srcSet} />)}
+              <img src="/images/creator-filming-product.jpg" width={media.width} height={media.height} alt="A UGC creator filming product footage for a brand at a desk" loading="lazy" />
+            </picture>
+            <figcaption>Usage rights and paid posting are the parts of a deal this page helps you price.</figcaption>
+          </figure>
+        ) : null}
       </Section>
       {sections.map((s) => (
         galleries.includes(s)
