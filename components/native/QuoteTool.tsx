@@ -185,7 +185,7 @@ export default function QuoteTool({ strings: t, language }: { strings: UiStrings
 
   const ready = Boolean(computed);
   return (
-    <div data-capability="quote-compare" data-operation="formula" data-action="quote-compare" data-state={state}>
+    <div className="q-tool-card" data-capability="quote-compare" data-operation="formula" data-action="quote-compare" data-state={state}>
       <ToolFrame id="quote-calculator" label={t.toolLabel} state={state} error={errorCode} className="q-tool">
         <div className="q-deals">
           {column("a", t.dealA)}
