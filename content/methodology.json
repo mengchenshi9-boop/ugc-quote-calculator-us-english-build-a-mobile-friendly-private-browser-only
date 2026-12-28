@@ -21,6 +21,24 @@
   ],
   "sections": [
     {
+      "id": "worked-example",
+      "title": "Worked example: two video packages",
+      "items": [
+        {
+          "title": "Deal A: the brand posts",
+          "body": "$450 total for 3 videos. $450 ÷ 3 = $150 per video."
+        },
+        {
+          "title": "Deal B: the creator posts",
+          "body": "Add the separate $100 posting fee once to the $400 base price for a $500 total. ($400 + $100) ÷ 2 = $250 per video."
+        },
+        {
+          "title": "Difference",
+          "body": "Deal B costs $50 more overall and $100 more per video than Deal A."
+        }
+      ]
+    },
+    {
       "id": "what-each-input-means",
       "title": "What each input means",
       "body": "The inputs follow the way a UGC contract is written.",
@@ -30,8 +48,8 @@
           "body": "The number of finished videos the brand receives. A typical UGC video runs 15 to 60 seconds ([Hootsuite](https://blog.hootsuite.com/ugc-creator/))."
         },
         {
-          "title": "Rate per video",
-          "body": "The all-inclusive base price of the whole deal, in US dollars. A posting fee a brand adds for posting on your account is entered separately and counted once for the whole deal, not per video; if the base price already includes posting, enter 0."
+          "title": "Base price (whole deal)",
+          "body": "Enter the price for all videos in US dollars, excluding any separately charged posting fee. If you post on your account, enter that fee once for the whole deal. Enter 0 for the fee if posting is already included."
         },
         {
           "title": "Posting",
@@ -58,24 +76,14 @@
         },
         {
           "title": "Difference",
-          "body": "Deal two's total minus deal one's total, shown beside the difference in rate per video."
+          "body": "Subtract Deal A’s total from Deal B’s to compare overall costs. The calculator shows which deal pays more per video and by how much."
         }
       ]
     },
     {
       "id": "rate-range-position",
-      "title": "Rate range position",
-      "body": "The one public range this site has read is listed below with its source and the date it was checked. It is background only: platform fees, your experience and the usage rights all move what a fair rate is, so the range is context, not a verdict.",
-      "items": [
-        {
-          "title": "Single source",
-          "body": "Twirl projects run $90 to $300+ per project as reported by [Fourthwall](https://fourthwall.com/blog/best-ugc-platforms-for-creators), read 21 Dec 2026. No other range is shown until a second source is read."
-        },
-        {
-          "title": "Not a recommendation",
-          "body": "The range is context only. What a fair rate is depends on the brief, so compare your two deals with the tool and judge the result against your own costs."
-        }
-      ]
+      "title": "How to compare the two quotes",
+      "body": "Compare the totals to see what the brand spends, then check the rate per video to see what you earn for each deliverable. A fair price depends on the brief, including who posts and how long the brand can use the videos."
     },
     {
       "id": "why-nothing-is-saved",
