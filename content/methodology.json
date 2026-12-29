@@ -2,7 +2,7 @@
   "title": "UGC Quote Calculator Methodology: How the Math Works",
   "description": "How the UGC quote calculator works: the formula for total price and rate per video, what every input means, and how to check a result by hand.",
   "h1": "How the UGC Quote Calculator Works",
-  "heroText": "Every figure on the [UGC quote calculator](/) is plain arithmetic on the numbers you type, done in your browser. This page shows the formula and what each input means, so you can check any result by hand.",
+  "heroText": "Total price = all-inclusive base price + any separate creator posting fee, counted once. Effective rate per video = total price ÷ number of videos. The [UGC quote calculator](/) supplies the editable example used below.",
   "ctas": [
     {
       "label": "Compare two deals",
@@ -21,66 +21,199 @@
   ],
   "sections": [
     {
-      "id": "what-each-input-means",
-      "title": "What each input means",
-      "body": "The inputs follow the way a UGC contract is written.",
+      "id": "the-formula",
+      "title": "Lead with the total and per-video formulas",
+      "body": "Start with the amount the brand will pay for the entire package. Then ask how much of that payment falls to each finished video if you spread it evenly. Do both calculations separately for Deal A and Deal B before comparing them.",
       "items": [
         {
-          "title": "Deliverables",
-          "body": "The number of finished videos the brand receives. A typical UGC video runs 15 to 60 seconds ([Hootsuite](https://blog.hootsuite.com/ugc-creator/))."
+          "title": "Check the total against the offer",
+          "body": "If the email says “plus posting,” the total should exceed the base by exactly that fee. If it says “including posting,” the total should match the package price. The video count never multiplies the base."
         },
         {
-          "title": "Rate per video",
-          "body": "The all-inclusive base price of the whole deal, in US dollars. A posting fee a brand adds for posting on your account is entered separately and counted once for the whole deal, not per video; if the base price already includes posting, enter 0."
-        },
-        {
-          "title": "Posting",
-          "body": "Whether you also post the content on your own account. Posting is not normally required of a UGC creator ([Hootsuite](https://blog.hootsuite.com/ugc-creator/))."
-        },
-        {
-          "title": "Licensing period",
-          "body": "How long the brand may use the videos under the usage rights it buys."
+          "title": "Check the units",
+          "body": "The first answer is in dollars per deal. The second is in dollars per video. The second figure is an average, not a promise that the brand will pay that amount for one extra edit. Use the full total for the division and read the displayed amounts in dollars and cents."
         }
       ]
     },
     {
-      "id": "the-formula",
-      "title": "The formula",
-      "body": "Both deals go through the same three steps.",
-      "steps": [
+      "id": "what-each-input-means",
+      "title": "All-inclusive base price (USD per deal)",
+      "body": "Use Price for deal A or Price for deal B for the agreed amount covering all the videos and bundled rights. Leave out only a separately quoted creator posting fee. If the brand gives a package price and then itemizes what it covers, use the package price without adding the listed items again.",
+      "items": [
         {
-          "title": "Total price",
-          "body": "The all-inclusive base price of the deal, plus the posting fee counted once per deal — only when the creator posts and the fee is not already included; enter 0 if it is already included."
+          "title": "Count finished deliverables",
+          "body": "Enter a whole number from 1 to 100. A typical UGC clip runs 15 to 60 seconds, but duration alone tells you nothing about the count. If the brief asks for three hooks, check whether the brand expects three finished videos or one video with alternate openings."
         },
         {
-          "title": "Effective rate per video",
-          "body": "Total price divided by videos (not the base package price multiplied by videos). This is the number that lets two deals of different sizes compete."
+          "title": "Convert a unit quote first",
+          "body": "If the only price is $180 each for two finished videos, the base to enter is $360. That multiplication converts the brand’s unit quote to a package price before you use the calculator. If the offer already says $360 for both, skip the conversion."
         },
         {
-          "title": "Difference",
-          "body": "Deal two's total minus deal one's total, shown beside the difference in rate per video."
+          "title": "Distinguish zero from unknown",
+          "body": "Enter a nonnegative USD amount. A zero base describes a deal with no base payment. If a brand has only sent a budget ceiling, ask what it will actually pay rather than treating the ceiling or zero as an agreed price."
         }
       ]
+    },
+    {
+      "id": "posting-fee",
+      "title": "When to count the posting fee once",
+      "body": "Making content and publishing it are different jobs. As [Hootsuite](https://blog.hootsuite.com/ugc-creator/) explains, a UGC creator can deliver videos without posting them. Check whose account must publish the work, then open More options to review the posting fee.",
+      "items": [
+        {
+          "title": "If the wording is ambiguous",
+          "body": "Ask “Is publishing on my account included in this amount, or will you pay a separate fee for the whole campaign?” A blank fee acts like zero in the calculator. It cannot tell you what the brand intended."
+        }
+      ],
+      "table": {
+        "caption": "Match the posting terms to the fields",
+        "columns": [
+          "Agreement",
+          "Who posts",
+          "My posting fee"
+        ],
+        "rows": [
+          [
+            "Deliver files for the brand to publish",
+            "The brand posts",
+            "No addition. The tool ignores this field."
+          ],
+          [
+            "Publish on your account as part of the package",
+            "I post on my account",
+            "Enter 0. Keep the bundled price intact."
+          ],
+          [
+            "Publish on your account for an extra charge",
+            "I post on my account",
+            "Enter the separate amount once. If the contract charges per post, first add up the agreed post charges, not the number of files."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "licensing-months",
+      "title": "What licensing months do and don’t change",
+      "body": "Usage rights describe how long the brand may use the work. Under More options, enter the agreed period for each deal in whole months from 1 to 120. Check the values already in the fields against the brief. A prefilled number is not evidence of an agreement.",
+      "items": [
+        {
+          "title": "What changes",
+          "body": "The duration appears alongside each result and travels with the copied quote. That matters when one offer allows a short organic campaign and the other includes a longer run of paid ads. Keep the permitted channels and start date in your notes because months alone cannot describe those rights."
+        },
+        {
+          "title": "What stays fixed",
+          "body": "Changing months alone does not multiply the price, add a renewal fee or divide the payment into installments. If the brand offers more for an extension, enter the revised package amount as well. For perpetual use, do not substitute 120 months: that would put an expiration date in the summary that the parties never agreed to."
+        }
+      ]
+    },
+    {
+      "id": "editable-example",
+      "title": "Check both deals with the calculator’s editable example",
+      "body": "On the [home calculator](/#quote-calculator), find Try an example and select Use these deals. This replaces the form values, so copy any quote you want to keep first. Expand More options to see the fee and licensing inputs behind the results.",
+      "items": [
+        {
+          "title": "Trace the extra payment",
+          "body": "B starts with a smaller package price. Its separate posting charge lifts the total above A’s. To check the division, split B’s base across two videos, then split the posting charge the same way. The two shares contribute $200 and $50 respectively to each video."
+        }
+      ],
+      "table": {
+        "caption": "Built-in example • USD",
+        "columns": [
+          "Check",
+          "Deal A",
+          "Deal B"
+        ],
+        "rows": [
+          [
+            "Finished videos",
+            "3",
+            "2"
+          ],
+          [
+            "Base price",
+            "$450",
+            "$400"
+          ],
+          [
+            "Posting",
+            "The brand posts",
+            "I post on my account"
+          ],
+          [
+            "Separate fee",
+            "None",
+            "$100"
+          ],
+          [
+            "Usage rights",
+            "12 months",
+            "6 months"
+          ],
+          [
+            "Total",
+            "$450 + $0 = $450",
+            "$400 + $100 = $500"
+          ],
+          [
+            "Effective rate",
+            "$450 ÷ 3 = $150 per video",
+            "$500 ÷ 2 = $250 per video"
+          ]
+        ]
+      }
     },
     {
       "id": "rate-range-position",
-      "title": "Rate range position",
-      "body": "The one public range this site has read is listed below with its source and the date it was checked. It is background only: platform fees, your experience and the usage rights all move what a fair rate is, so the range is context, not a verdict.",
+      "title": "Compare totals and per-video rates: B minus A",
+      "body": "Subtract A from B in both rows. A positive difference means B pays more on that measure. A negative difference means A pays more. Zero means the two amounts match on that measure only. Swapping the deal labels reverses the signs but leaves each offer unchanged.",
       "items": [
         {
-          "title": "Single source",
-          "body": "Twirl projects run $90 to $300+ per project as reported by [Fourthwall](https://fourthwall.com/blog/best-ugc-platforms-for-creators), read 21 Dec 2026. No other range is shown until a second source is read."
+          "title": "Why the gaps differ",
+          "body": "B pays more overall and spreads the money across fewer videos. In another pair, a larger package could pay more in total but less per video. Read the calculator’s comparison sentence as a statement about the per-video gap, not the extra dollars you would invoice."
         },
         {
-          "title": "Not a recommendation",
-          "body": "The range is context only. What a fair rate is depends on the brief, so compare your two deals with the tool and judge the result against your own costs."
+          "title": "Compare the work too",
+          "body": "Review revisions, publishing obligations, platform fees and rights against your costs and experience. Platform descriptions such as [Fourthwall’s overview](https://fourthwall.com/blog/best-ugc-platforms-for-creators) are background only. Scope varies with the brief, and neither difference tells you what to charge."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Differences calculated from the example",
+        "columns": [
+          "Measure",
+          "B minus A",
+          "Difference"
+        ],
+        "rows": [
+          [
+            "Total price",
+            "$500 − $450",
+            "+$50 total"
+          ],
+          [
+            "Effective rate",
+            "$250 − $150",
+            "+$100 per video"
+          ]
+        ]
+      }
     },
     {
       "id": "why-nothing-is-saved",
-      "title": "Why nothing is saved",
-      "body": "There is no account and no upload, because the sums run entirely on your device. To keep a quote, copy the summary; what the page does record is listed in the [privacy policy](/privacy/)."
+      "title": "Try the same example in the calculator",
+      "body": "Return to the [calculator](/#quote-calculator) and select Compare these deals with the example loaded. Choose Copy quote and paste into a draft. The sums run on your device without an account or upload. Save your own copy before leaving. The [privacy policy](/privacy/) explains what the site records.",
+      "items": [
+        {
+          "title": "Check the pasted lines",
+          "body": "Match each video count, total, per-video amount, usage term and posting arrangement to the table. B’s posting fee describes part of the total, not a balance still due. The comparison should say Deal B pays $100.00 more per video."
+        },
+        {
+          "title": "Change one term",
+          "body": "Set B’s separate fee to 0 while keeping its base unchanged. Its total drops to $400 and the rate falls to $200 per video. Now A pays more overall while B still pays more per video. Restore the example before copying it again."
+        },
+        {
+          "title": "Check an incomplete quote",
+          "body": "Clear B’s video count and press Compare these deals. The earlier result and copy action disappear. Restore the count to 2 to recover the comparison. A correction on screen cannot update a message you already pasted, so copy the corrected version before sending it."
+        }
+      ]
     }
   ],
   "schema": {
