@@ -8,6 +8,9 @@ export default function PrivacyPage({ content, config }: NativeRouteProps) {
   return (
     <PageShell config={config} path="/privacy/">
       <Section id="top" level={1} title={content.h1} lead={md(content.heroText)} aside={sectionToc(content.sections)}>
+        {content.lastCheckedAt && (
+          <p className="ss-container ss-muted">Last updated <time dateTime={content.lastCheckedAt}>{content.lastCheckedAt}</time></p>
+        )}
         <p className="q-ctas ss-container">
           {content.ctas.map((cta) => (
             <a key={cta.label} className={cta.primary ? "ss-secondary" : "ss-link"} href={cta.href}>{cta.label}</a>
