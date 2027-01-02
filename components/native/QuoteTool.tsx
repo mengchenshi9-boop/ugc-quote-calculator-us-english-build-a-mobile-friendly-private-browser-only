@@ -21,30 +21,41 @@ type Computed = { a: Deal; b: Deal; gap: number; winner: "a" | "b" | null };
 
 const money = (n: number) => formatPrice(n, "USD", "en-US");
 
-// A visitor may type "$450", "1,200", "3 videos" or "12 months": read the figure, not the decoration.
-function parseNumber(raw: string): number {
-  const cleaned = raw.replace(/[\u0024\u20AC\u00A3]/g, "").replace(/(\d),(?=\d{3}\b)/g, "$1").trim();
-  const m = /-?\d+(?:\.\d+)?/.exec(cleaned);
-  return m ? Number(m[0]) : NaN;
+// Validate the entire amount before removing any thousands separators.
+function parseMoney(raw: string): number {
+  const match = /^(?:(\$|USD)\s*)?((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)(?:\s*(USD))?$/i.exec(raw);
+  if (!match || (match[1] && match[3])) return NaN;
+  const amount = Number(match[2].replace(/,/g, ""));
+  return Number.isFinite(amount) ? amount : NaN;
+}
+
+function parseCount(raw: string, unit: "videos" | "months"): number {
+  const pattern = unit === "videos" ? /^(\d+)(?:\s*videos?)?$/i : /^(\d+)(?:\s*months?)?$/i;
+  const match = pattern.exec(raw);
+  return match ? Number(match[1]) : NaN;
 }
 
 // The plan's arithmetic lives in dealOf: total = price + (creator posts ? posting fee : 0); rate = total / videos.
 function dealOf(v: Values, side: "a" | "b", strings: UiStrings): { filled: boolean; deal?: Deal; errors: Partial<Record<DealKey, string>> } {
   const num = (k: DealKey) => v[k].trim();
   const videosRaw = num(`${side}_videos`), priceRaw = num(`${side}_price`), feeRaw = num(`${side}_posting_fee`), monthsRaw = num(`${side}_months`);
-  if (!videosRaw && !priceRaw) return { filled: false, errors: {} };
   const errors: Partial<Record<DealKey, string>> = {};
   // The fee only counts when the creator posts; left blank it is zero, and ignored while the brand posts.
   const creatorPosts = v[`${side}_posting`] === "1";
-  // "none", "n/a" or a dash in the cost field means no cost was added.
-  const cost = (raw: string) => (raw.trim() === "" || /^(?:n\/a|none|no|-|–)$/i.test(raw.trim()) ? 0 : parseNumber(raw));
-  const videos = parseNumber(videosRaw), price = parseNumber(priceRaw), fee = creatorPosts ? cost(feeRaw) : 0, months = parseNumber(monthsRaw);
-  if (videosRaw === "" || !Number.isInteger(videos) || videos < 1 || videos > 100) errors[`${side}_videos`] = strings.errVideos;
-  if (priceRaw === "" || Number.isNaN(price) || price < 0) errors[`${side}_price`] = strings.errMoney;
-  if (creatorPosts && (Number.isNaN(fee) || fee < 0)) errors[`${side}_posting_fee`] = strings.errMoney;
-  if (monthsRaw === "" || !Number.isInteger(months) || months < 1 || months > 120) errors[`${side}_months`] = strings.errMonths;
+  const videos = parseCount(videosRaw, "videos"), months = parseCount(monthsRaw, "months");
+  const price = parseMoney(priceRaw), fee = creatorPosts && feeRaw !== "" ? parseMoney(feeRaw) : 0;
+  if (creatorPosts && !Number.isFinite(fee)) errors[`${side}_posting_fee`] = strings.errMoney;
+  if (!Number.isInteger(months) || months < 1 || months > 120) errors[`${side}_months`] = strings.errMonths;
+  if (!videosRaw && !priceRaw && !Object.keys(errors).length) return { filled: false, errors };
+  if (!Number.isInteger(videos) || videos < 1 || videos > 100) errors[`${side}_videos`] = strings.errVideos;
+  if (!Number.isFinite(price)) errors[`${side}_price`] = strings.errMoney;
   if (Object.keys(errors).length) return { filled: true, errors };
   const total = price + (creatorPosts ? fee : 0);
+  if (!Number.isFinite(total)) {
+    errors[`${side}_price`] = strings.errMoney;
+    errors[`${side}_posting_fee`] = strings.errMoney;
+    return { filled: true, errors };
+  }
   return { filled: true, errors: {}, deal: { total, rate: total / videos, videos, months, creatorPosts, fee, price } };
 }
 
@@ -64,12 +75,18 @@ export default function QuoteTool({ strings: t, language }: { strings: UiStrings
   const [copied, setCopied] = useState<"" | "ok" | "fail">("");
   const [moreOpen, setMoreOpen] = useState(false);
   const resultRef = useRef<HTMLDivElement>(null);
+  const copyRevision = useRef(0);
+  const [touched, setTouched] = useState<Partial<Record<DealKey, boolean>>>({});
 
   const a = dealOf(values, "a", t);
   const b = dealOf(values, "b", t);
-  // Field errors are reported only after the visitor presses Compare: while the form is
-  // still being filled, an empty field is incomplete, not a mistake.
-  const errors = comparePressed ? { ...a.errors, ...b.errors } : {};
+  // Report invalid entries immediately without flagging untouched empty fields.
+  const errors: Partial<Record<DealKey, string>> = { ...a.errors, ...b.errors };
+  if (!comparePressed) {
+    for (const k of Object.keys(errors) as DealKey[]) {
+      if (!touched[k] && !values[k].trim()) delete errors[k];
+    }
+  }
   const computed: Computed | null = a.deal && b.deal
     ? (() => {
         const gap = b.deal.rate - a.deal.rate;
@@ -82,17 +99,27 @@ export default function QuoteTool({ strings: t, language }: { strings: UiStrings
   const shown = computed;
   // Compare never leaves the visitor on a frozen idle: once pressed, the tool is done (a comparison) or
   // it says what is missing: a mistaken deal shows its field messages, a deal left empty shows the fill hint.
-  const pressed = comparePressed && !shown;
-  const state = shown ? "success" : pressed ? "error" : "idle";
-  const errorCode = pressed ? "incomplete_input" : undefined;
+  const invalid = !shown && (comparePressed || Object.keys(errors).length > 0);
+  const state = shown ? "success" : invalid ? "error" : "idle";
+  const errorCode = invalid ? "incomplete_input" : undefined;
   const settle = () => { if (resultRef.current) resultRef.current.scrollIntoView({ behavior: "smooth", block: "nearest" }); };
 
   useEffect(() => {
     if (comparePressed) settle();
   }, [comparePressed]);
 
+  const replaceValues = (next: Values) => {
+    copyRevision.current += 1;
+    setValues(next);
+    setTouched({});
+    setCopied("");
+  };
+
   const set = (k: DealKey) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-    setValues((v) => ({ ...v, [k]: e.target.value }));
+    const value = e.currentTarget.value;
+    copyRevision.current += 1;
+    setValues((v) => ({ ...v, [k]: value }));
+    setTouched((previous) => ({ ...previous, [k]: true }));
     setComparePressed(false);
     setCopied("");
   };
@@ -127,6 +154,7 @@ export default function QuoteTool({ strings: t, language }: { strings: UiStrings
 
   const copy = async () => {
     if (!shown) return;
+    const revision = ++copyRevision.current;
     const text = `${quoteLine(t, t.dealA, shown.a)}\n${quoteLine(t, t.dealB, shown.b)}\n${differenceLine(t, shown)}\n${t.quoteFooter}`;
     // navigator.clipboard is missing or refused in some browsers: fall back to a selected textarea.
     const legacyCopy = () => {
@@ -144,8 +172,10 @@ export default function QuoteTool({ strings: t, language }: { strings: UiStrings
     try {
       if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(text);
       else legacyCopy();
-      setCopied("ok");
+      if (revision === copyRevision.current) setCopied("ok");
     } catch {
+      // A pending clipboard request may fail after the quote has changed.
+      if (revision !== copyRevision.current) return;
       try {
         legacyCopy();
         setCopied("ok");
@@ -175,7 +205,7 @@ export default function QuoteTool({ strings: t, language }: { strings: UiStrings
         <p className="q-diff">{differenceLine(t, shown)}</p>
         <div className="q-actions">
           <PrimaryAction onClick={copy}>{t.copyQuote}</PrimaryAction>
-          <button type="button" className="ss-secondary" onClick={() => { setValues(EMPTY); setComparePressed(false); setCopied(""); }}>{t.reset}</button>
+          <button type="button" className="ss-secondary" onClick={() => { replaceValues(EMPTY); setComparePressed(false); }}>{t.reset}</button>
         </div>
         {copied === "ok" ? <p className="q-copied" role="status">{t.copied}</p> : null}
         {copied === "fail" ? <p className="q-error" role="status">{t.copyFailed}</p> : null}
@@ -192,7 +222,7 @@ export default function QuoteTool({ strings: t, language }: { strings: UiStrings
           {column("b", t.dealB)}
         </div>
         <div className="q-footer">
-          <PrimaryAction type="button" data-jtbd-action="quote-compare" onClick={() => { setComparePressed(true); setCopied(""); if (shown) settle(); else if (!a.filled && !b.filled) { setValues(EXAMPLE); } }}>
+          <PrimaryAction type="button" data-jtbd-action="quote-compare" onClick={() => { setComparePressed(true); setCopied(""); if (shown) settle(); else if (!a.filled && !b.filled) { replaceValues(EXAMPLE); } }}>
             {t.compare}
           </PrimaryAction>
           {comparePressed && !ready ? <p className="q-fill-hint" role="status">{t.fillBoth}</p> : null}
@@ -203,7 +233,7 @@ export default function QuoteTool({ strings: t, language }: { strings: UiStrings
       <div className="q-tool-extras">
         {(() => {
           // Posting fee and license months sit behind one "More options".
-          const moreNeeded = comparePressed && (["a_posting_fee", "a_months", "b_posting_fee", "b_months"] as const).some((k) => errors[k]);
+          const moreNeeded = (["a_posting_fee", "a_months", "b_posting_fee", "b_months"] as const).some((k) => errors[k]);
           return (
             <details
               className="ss-tool-more q-more"
@@ -226,7 +256,7 @@ export default function QuoteTool({ strings: t, language }: { strings: UiStrings
         <details className="ss-tool-more q-example">
           <summary>{t.exampleTitle}</summary>
           <p className="q-example-text">{t.dealA}: {t.exampleA}. {t.dealB}: {t.exampleB}.</p>
-          <button type="button" className="ss-secondary" onClick={() => { setValues(EXAMPLE); setComparePressed(true); }}>{t.loadExample}</button>
+          <button type="button" className="ss-secondary" onClick={() => { replaceValues(EXAMPLE); setComparePressed(true); }}>{t.loadExample}</button>
         </details>
       </div>
     </div>
